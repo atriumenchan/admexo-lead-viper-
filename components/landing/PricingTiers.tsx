@@ -16,7 +16,7 @@ const tiers = [
     originalPrice: 197,
     badge: null,
     features: [
-      '30 Qualified Leads in 30 Days System',
+      '21 Qualified Leads in 21 Days System',
       'AI Lead Generation Training (Basic)',
       'Done-For-You Lead Magnet Template',
       'Email Swipe Copy (3 emails)',
@@ -53,7 +53,7 @@ const tiers = [
     originalPrice: 457,
     badge: '★ MOST POPULAR — 87% CHOOSE THIS',
     features: [
-      '30 Qualified Leads in 30 Days System',
+      '21 Qualified Leads in 21 Days System',
       'Advanced AI Lead Generation Training',
       'Done-For-You Lead Magnet Template',
       'Email Swipe Copy (10 emails)',
@@ -95,7 +95,7 @@ const tiers = [
     originalPrice: 297,
     badge: null,
     features: [
-      '30 Qualified Leads in 30 Days System',
+      '21 Qualified Leads in 21 Days System',
       'AI Lead Generation Training (Intermediate)',
       'Done-For-You Lead Magnet Template',
       'Email Swipe Copy (7 emails)',

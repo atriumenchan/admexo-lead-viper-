@@ -4,7 +4,7 @@ import { motion, useInView } from 'framer-motion'
 import { useRef } from 'react'
 
 const stats = [
-  { value: '$2M+',  label: 'Generated for clients',       color: '#06B6D4', glow: 'rgba(6,182,212,0.2)' },
+  { value: '$5K–$15K', label: 'Monthly client revenue',    color: '#06B6D4', glow: 'rgba(6,182,212,0.2)' },
   { value: '600+',  label: 'Students & clients served',   color: '#8B5CF6', glow: 'rgba(139,92,246,0.2)' },
   { value: '$700K', label: 'In tracked results (2025)',   color: '#3B82F6', glow: 'rgba(59,130,246,0.2)' },
 ]

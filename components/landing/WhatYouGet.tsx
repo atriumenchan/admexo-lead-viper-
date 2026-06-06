@@ -6,7 +6,7 @@ import { useRef } from 'react'
 import { Target, Cpu, BarChart3, Zap, Users, FileText, Phone, CheckCircle2 } from 'lucide-react'
 
 const modules = [
-  { icon: <Target className="w-5 h-5" />,    title: '30 Leads In 30 Days AI Agent',        desc: 'The complete AI-powered system to fill your calendar with $1K–$18K qualified leads in 30 days or less.',     tag: 'CORE MODULE',  color: '#3B82F6' },
+  { icon: <Target className="w-5 h-5" />,    title: '21 Leads In 21 Days AI Agent',        desc: 'The complete AI-powered system to fill your calendar with $5K–$15K qualified leads in 21 days or less.',     tag: 'CORE MODULE',  color: '#3B82F6' },
   { icon: <Cpu className="w-5 h-5" />,        title: 'Plug & Play AI Agents',               desc: 'Ready-to-deploy AI agents you can plug into your business today for instant lead generation automation.',      tag: 'CORE MODULE',  color: '#8B5CF6' },
   { icon: <BarChart3 className="w-5 h-5" />,  title: 'Sales Machine System',                desc: 'Build a self-running sales machine that closes deals on autopilot while you focus on delivery.',               tag: 'CORE MODULE',  color: '#06B6D4' },
   { icon: <Zap className="w-5 h-5" />,        title: 'Make.com & N8N AI Agent Creation',    desc: 'Build powerful AI automation workflows using Make.com and N8N — zero coding required.',                        tag: 'BONUS',        color: '#10B981' },

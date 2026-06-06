@@ -3,8 +3,8 @@ import './globals.css'
 import { Toaster } from 'sonner'
 
 export const metadata: Metadata = {
-  title: 'Admexo Viper Lead Engine — 30 Leads In 30 Days',
-  description: 'Unlock the AI-powered system that fills your calendar with $1K–$18K clients and helps you build a consistent $2M business.',
+  title: 'Admexo Viper Lead Engine — 21 Highly Qualified Leads in 21 Days',
+  description: 'Unlock the Admexo Viper Lead Engine that fills your calendar with 21 highly qualified leads in just 21 days and helps you build a consistent $5K–$15K/month business.',
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://admexo.com'),
 }
 

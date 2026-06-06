@@ -12,8 +12,8 @@ interface DashboardClientProps {
 
 const coreBlocks = [
   {
-    title: '30 Leads In 30 Days AI Agent',
-    description: 'The complete AI-powered system to fill your calendar with 30 qualified leads in 30 days.',
+    title: '21 Leads In 21 Days AI Agent',
+    description: 'The complete AI-powered system to fill your calendar with 21 qualified leads in 21 days.',
     slug: '30-leads-30-days',
     requiredTier: 'basic',
   },
@@ -55,7 +55,7 @@ const bumpBlocks = [
   },
   {
     title: 'AI Prompts That Build Your Offer For You',
-    description: 'Extract a profitable $1K–$18K offer from your expertise in 24 hours.',
+    description: 'Extract a profitable $5K–$15K offer from your expertise in 24 hours.',
     slug: 'ai-prompts-offer',
     requiredBump: 'bump_ai_prompts',
   },

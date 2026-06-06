@@ -120,7 +120,7 @@ export default function CheckoutContent() {
                       In 24 Hours: Skip months of overthinking and let AI do the heavy lifting for you…
                     </p>
                     <ul className="mt-2 flex flex-col gap-1">
-                      {['Extract a profitable $1K–$18K offer from your expertise','Turn it into a ready-to-sell Ugly Google Doc','Create your Ideal Client Profile (so your messaging hits)','Generate high-converting hooks, headlines & angles'].map((item,i) => (
+                      {['Extract a profitable $5K–$15K offer from your expertise','Turn it into a ready-to-sell Ugly Google Doc','Create your Ideal Client Profile (so your messaging hits)','Generate high-converting hooks, headlines & angles'].map((item,i) => (
                         <li key={i} className="text-xs flex items-start gap-1.5" style={{ color: 'var(--text-secondary)' }}><span style={{ color: 'var(--status-success)' }}>✓</span> {item}</li>
                       ))}
                     </ul>
@@ -184,7 +184,7 @@ export default function CheckoutContent() {
                 You can&apos;t afford to miss these…
               </h2>
               <ul className="flex flex-col gap-2.5 mb-6">
-                {['4 Training Modules + Quick Setup Videos', 'The Complete "30 Leads In 30 Days" Blueprint', 'Done-For-You Funnel & Landing Page Templates', 'AI Follow-Up Scripts + Prompt Vault', 'Ad Copy + Lead Generation Framework', 'Lead Tracking Dashboard + Appointment Calendar', 'Lifetime Access — One-Time Purchase'].map(f => (
+                {['4 Training Modules + Quick Setup Videos', 'The Complete "21 Leads In 21 Days" Blueprint', 'Done-For-You Funnel & Landing Page Templates', 'AI Follow-Up Scripts + Prompt Vault', 'Ad Copy + Lead Generation Framework', 'Lead Tracking Dashboard + Appointment Calendar', 'Lifetime Access — One-Time Purchase'].map(f => (
                   <li key={f} className="flex items-start gap-2.5 text-sm" style={{ color: 'var(--text-secondary)' }}>
                     <CheckCircle className="w-4 h-4 flex-shrink-0 mt-0.5" style={{ color: 'var(--status-success)' }} /> {f}
                   </li>
@@ -203,7 +203,7 @@ export default function CheckoutContent() {
 
               <div className="mb-5">
                 <p className="text-xs font-bold uppercase tracking-wider mb-3" style={{ color: 'var(--text-secondary)' }}>💎 MEGA BONUSES INCLUDED:</p>
-                {[{num:'1',text:'30 Leads In 30 Days Masterclass',val:'$297'},{num:'2',text:'Meta Ads Targeting Mastery Workshop',val:'$199'},{num:'3',text:'n8n Lead Gen Automation Masterclass',val:'$699'},{num:'4',text:'Canva Ad Creative Vault',val:'$499'},{num:'5',text:'100–150 Appointments on Automation Each Month',val:'Priceless'}].map(b => (
+                {[{num:'1',text:'21 Leads In 21 Days Masterclass',val:'$297'},{num:'2',text:'Meta Ads Targeting Mastery Workshop',val:'$199'},{num:'3',text:'n8n Lead Gen Automation Masterclass',val:'$699'},{num:'4',text:'Canva Ad Creative Vault',val:'$499'},{num:'5',text:'100–150 Appointments on Automation Each Month',val:'Priceless'}].map(b => (
                   <div key={b.num} className="flex items-center gap-3 text-xs py-1.5" style={{ color: 'var(--text-secondary)', borderBottom: '1px solid var(--bg-border)' }}>
                     <span className="w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold flex-shrink-0" style={{ background: 'var(--cta-primary)', color: 'white' }}>{b.num}</span>
                     <span className="flex-1">{b.text}</span>

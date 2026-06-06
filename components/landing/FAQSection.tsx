@@ -5,7 +5,7 @@ import { useRef, useState } from 'react'
 import { Plus, Minus } from 'lucide-react'
 
 const faqs = [
-  { q: 'What exactly is the Admexo Viper Lead Engine?', a: 'The Admexo Viper Lead Engine is a complete done-for-you system of AI agents, templates, scripts, and training that automates your lead generation process. It includes everything from landing page templates to AI-powered outreach tools, so you can generate 30+ qualified leads in 30 days.' },
+  { q: 'What exactly is the Admexo Viper Lead Engine?', a: 'The Admexo Viper Lead Engine is a complete done-for-you system of AI agents, templates, scripts, and training that automates your lead generation process. It includes everything from landing page templates to AI-powered outreach tools, so you can generate 21+ qualified leads in 21 days.' },
   { q: 'Do I need any technical skills to use this?', a: "No technical skills required. Everything is plug-and-play. We've built the systems, written the copy, and created the templates — you just need to activate them. Step-by-step video training is included for every module." },
   { q: "What's the difference between Basic, Silver, and Gold?", a: 'Basic ($3) gives you the core AI lead generation system. Silver ($47) adds the Make.com & N8N automation masterclass, Waalaxy LinkedIn training, and more templates. Gold ($97) adds VIP mastermind access, live monthly strategy calls, and 1-on-1 onboarding.' },
   { q: 'Is there really a 30-day money-back guarantee?', a: "Yes, absolutely. If you go through the system, implement it, and don't see results in 30 days — email us at support@admexo.com and we'll refund every penny. No questions asked." },

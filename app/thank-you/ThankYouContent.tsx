@@ -16,7 +16,7 @@ export default function ThankYouContent() {
 
   const steps = [
     { icon: <Mail className="w-5 h-5" style={{ color: 'var(--cta-primary)' }} />, title: 'Step 1: Check Your Email', desc: 'Your access details and login link have been sent to your inbox.' },
-    { icon: <Rocket className="w-5 h-5" style={{ color: 'var(--accent-cyan)' }} />, title: 'Step 2: Start The System', desc: 'Follow the step-by-step modules inside the 30 Leads In 30 Days system.' },
+    { icon: <Rocket className="w-5 h-5" style={{ color: 'var(--accent-cyan)' }} />, title: 'Step 2: Start The System', desc: 'Follow the step-by-step modules inside the 21 Leads In 21 Days system.' },
     { icon: <CheckCircle className="w-5 h-5" style={{ color: 'var(--status-success)' }} />, title: 'Step 3: Get Your First Leads', desc: 'Apply the frameworks and watch qualified leads start filling your calendar.' },
   ]
 
@@ -39,7 +39,7 @@ export default function ThankYouContent() {
         <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }}
           className="text-base mb-2" style={{ color: 'var(--text-secondary)' }}>
           Your order is confirmed. Welcome to the{' '}
-          <span className="font-bold" style={{ color: 'var(--cta-primary)' }}>30 Leads In 30 Days</span> family!
+          <span className="font-bold" style={{ color: 'var(--cta-primary)' }}>21 Leads In 21 Days</span> family!
         </motion.p>
 
         <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.4 }}

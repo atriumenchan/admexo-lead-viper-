@@ -2,8 +2,7 @@
 
 import Image from 'next/image'
 import { motion } from 'framer-motion'
-import { ArrowRight, Sparkles, CheckCircle2 } from 'lucide-react'
-import { Button } from '@/components/ui/Button'
+import { Sparkles, CheckCircle2 } from 'lucide-react'
 
 interface HeroSectionProps {
   onCTAClick: (tier?: string) => void
@@ -46,27 +45,21 @@ export function HeroSection({ onCTAClick }: HeroSectionProps) {
           className="flex flex-col gap-3"
         >
           <h1
-            className="font-display font-bold leading-[1.1] tracking-tight"
-            style={{ fontSize: 'clamp(2rem, 4vw, 3.25rem)', color: 'var(--text-primary)' }}
+            className="font-display font-bold leading-[1.15] tracking-tight"
+            style={{ fontSize: 'clamp(1.65rem, 3.8vw, 3rem)', color: 'var(--text-primary)' }}
           >
             Unlock Your{' '}
-            <span className="gradient-text">AI-Powered System</span>
-            <br />
-            That Fills Your Calendar With{' '}
-            <span className="gradient-text-violet">$1K–$18K Clients</span>
-          </h1>
-          <p
-            className="font-display font-semibold"
-            style={{ fontSize: 'clamp(1.1rem, 2vw, 1.5rem)', color: 'var(--text-secondary)' }}
-          >
-            And Helps You Build A{' '}
+            <span className="gradient-text">Admexo Viper Lead Engine</span>
+            {' '}That Fills Your Calendar With{' '}
+            <span className="gradient-text-violet">21 Highly Qualified Leads</span>
+            {' '}in Just 21 Days — And Helps You Build A Consistent{' '}
             <span style={{
               background: 'linear-gradient(135deg, #34D399, #06B6D4)',
               WebkitBackgroundClip: 'text',
               WebkitTextFillColor: 'transparent',
               backgroundClip: 'text',
-            }}>Consistent $2M+ Business</span>
-          </p>
+            }}>$5K–$15K/Month Business</span>
+          </h1>
         </motion.div>
 
         {/* Subheadline */}
@@ -80,24 +73,6 @@ export function HeroSection({ onCTAClick }: HeroSectionProps) {
           The complete done-for-you AI agent bundle that generates qualified leads,
           writes your funnel copy, and books appointments — on autopilot, starting today.
         </motion.p>
-
-        {/* CTAs */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.55, delay: 0.3, ease: 'easeOut' }}
-          className="flex flex-col sm:flex-row items-center gap-3"
-        >
-          <Button variant="primary" size="xl" onClick={() => onCTAClick('basic')}
-            className="font-display group">
-            Get Instant Access — Only $3
-            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-          </Button>
-          <Button variant="ghost" size="xl" onClick={() => onCTAClick('silver')}
-            className="font-display">
-            View All Plans
-          </Button>
-        </motion.div>
 
         {/* Trust badges row */}
         <motion.div
@@ -166,14 +141,14 @@ export function HeroSection({ onCTAClick }: HeroSectionProps) {
           <motion.div
             initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }}
             transition={{ delay: 1, duration: 0.4 }}
-            className="absolute -top-3 right-6 px-3 py-1.5 rounded-lg text-xs font-bold"
+            className="absolute -top-3 right-6 px-3 py-1.5 rounded-lg text-xs font-bold hidden sm:block"
             style={{ background: 'var(--bg-elevated)', border: '1px solid rgba(16,185,129,0.4)', color: '#10B981' }}>
             🛡️ 30-Day Guarantee
           </motion.div>
           <motion.div
             initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }}
             transition={{ delay: 1.1, duration: 0.4 }}
-            className="absolute -bottom-3 left-6 px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5"
+            className="absolute -bottom-3 left-6 px-3 py-1.5 rounded-lg text-xs font-bold hidden sm:flex items-center gap-1.5"
             style={{ background: 'var(--bg-elevated)', border: '1px solid rgba(59,130,246,0.35)', color: '#60A5FA' }}>
             <span className="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse" />
             Instant access on purchase

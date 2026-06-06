@@ -50,7 +50,7 @@ function CheckAllBoxes({ onCTAClick }: { onCTAClick: (tier?: string) => void }) 
   const inView = useInView(ref, { once: true, margin: '-60px' })
 
   const checks = [
-    'You want consistent $1K–$18K clients every single month',
+    'You want consistent $5K–$15K clients every single month',
     "You're tired of inconsistent leads and feast-or-famine cycles",
     'You want a proven, battle-tested system — not just another course',
     "You're ready to leverage AI to 10x your output without 10x'ing your effort",
@@ -171,7 +171,7 @@ function FinalCTA({ onCTAClick }: { onCTAClick: (tier?: string) => void }) {
           What Are You Waiting For?
         </h2>
         <p className="text-base" style={{ color: 'var(--text-secondary)' }}>
-          Every day you wait is another day without qualified leads. The system is ready. The price is $3. The guarantee is iron-clad.
+          Every day you wait is another day without qualified leads. The system is ready. The price is $3. The guarantee is iron-clad. 21 leads in 21 days or your money back.
         </p>
         <button onClick={() => onCTAClick('basic')}
           className="btn-green px-10 py-4 rounded-2xl text-base font-black font-display inline-flex items-center gap-2">
