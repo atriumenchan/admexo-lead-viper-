@@ -1,5 +1,6 @@
 'use client'
 
+import Image from 'next/image'
 import { motion, useInView } from 'framer-motion'
 import { useRef } from 'react'
 import { Target, Cpu, BarChart3, Zap, Users, FileText, Phone, CheckCircle2 } from 'lucide-react'
@@ -36,6 +37,33 @@ export function WhatYouGet() {
           </h2>
           <p className="text-base max-w-2xl mx-auto" style={{ color: 'var(--text-secondary)' }}>
             A complete done-for-you lead generation system — from finding prospects to closing sales, on autopilot.
+          </p>
+        </motion.div>
+
+        {/* Dashboard preview image */}
+        <motion.div
+          initial={{ opacity: 0, y: 28 }}
+          animate={inView ? { opacity: 1, y: 0 } : {}}
+          transition={{ delay: 0.15, duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+          className="relative mb-14"
+        >
+          <div className="absolute -inset-4 rounded-3xl pointer-events-none"
+            style={{ background: 'radial-gradient(ellipse, rgba(59,130,246,0.08) 0%, transparent 70%)', filter: 'blur(24px)' }} />
+          <Image
+            src="/dashboard-mockup.png"
+            alt="Admexo Viper Lead Engine — Live Dashboard Preview"
+            width={1024}
+            height={640}
+            className="relative w-full h-auto rounded-2xl mx-auto"
+            style={{
+              maxWidth: '820px',
+              display: 'block',
+              margin: '0 auto',
+              boxShadow: '0 20px 60px rgba(0,0,0,0.45), 0 0 0 1px rgba(59,130,246,0.12)',
+            }}
+          />
+          <p className="text-center text-xs mt-4" style={{ color: 'var(--text-muted)' }}>
+            📊 Your live dashboard — track every lead, follow-up, and booked appointment
           </p>
         </motion.div>
 

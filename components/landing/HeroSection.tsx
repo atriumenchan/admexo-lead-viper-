@@ -1,7 +1,8 @@
 'use client'
 
+import Image from 'next/image'
 import { motion } from 'framer-motion'
-import { ArrowRight, Sparkles, CheckCircle2, TrendingUp, Users, Zap } from 'lucide-react'
+import { ArrowRight, Sparkles, CheckCircle2 } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
 
 interface HeroSectionProps {
@@ -140,100 +141,26 @@ export function HeroSection({ onCTAClick }: HeroSectionProps) {
         {/* Divider */}
         <div className="w-full section-divider" />
 
-        {/* Product showcase card */}
+        {/* Product showcase — real product image */}
         <motion.div
           initial={{ opacity: 0, y: 32 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.55, ease: 'easeOut' }}
           className="w-full max-w-3xl relative"
         >
-          {/* Glow behind card */}
+          {/* Glow behind image */}
           <div className="absolute -inset-6 rounded-3xl pointer-events-none"
-            style={{ background: 'radial-gradient(ellipse, rgba(139,92,246,0.10) 0%, transparent 70%)', filter: 'blur(24px)' }} />
+            style={{ background: 'radial-gradient(ellipse, rgba(139,92,246,0.15) 0%, transparent 70%)', filter: 'blur(32px)' }} />
 
-          <div className="relative rounded-3xl overflow-hidden"
-            style={{
-              background: 'var(--bg-card)',
-              border: '1px solid rgba(255,255,255,0.07)',
-              boxShadow: '0 24px 80px rgba(0,0,0,0.5), 0 0 0 1px rgba(139,92,246,0.12)',
-            }}>
-
-            {/* Card top bar */}
-            <div className="flex items-center justify-between px-6 py-4"
-              style={{ borderBottom: '1px solid rgba(255,255,255,0.05)', background: 'rgba(255,255,255,0.02)' }}>
-              <div className="flex items-center gap-1.5">
-                <div className="w-2 h-2 rounded-full" style={{ background: '#EF4444' }} />
-                <div className="w-2 h-2 rounded-full" style={{ background: '#F59E0B' }} />
-                <div className="w-2 h-2 rounded-full" style={{ background: '#10B981' }} />
-              </div>
-              <span className="text-xs font-semibold uppercase tracking-widest" style={{ color: 'var(--text-muted)' }}>
-                Admexo Viper Lead Engine — Dashboard
-              </span>
-              <div className="w-16" />
-            </div>
-
-            {/* Metrics bar */}
-            <div className="grid grid-cols-3 divide-x divide-white/5 px-0"
-              style={{ borderBottom: '1px solid rgba(255,255,255,0.05)' }}>
-              {[
-                { label: 'Leads / Month',   value: '30+',  icon: <TrendingUp className="w-3.5 h-3.5" />, color: '#10B981' },
-                { label: 'Business Owners', value: '600+', icon: <Users className="w-3.5 h-3.5" />,      color: '#8B5CF6' },
-                { label: 'Total Generated', value: '$2M+', icon: <Zap className="w-3.5 h-3.5" />,        color: '#06B6D4' },
-              ].map((m, i) => (
-                <div key={i} className="flex flex-col items-center gap-1 py-4 px-4"
-                  style={{ borderRight: i < 2 ? '1px solid rgba(255,255,255,0.05)' : 'none' }}>
-                  <div className="flex items-center gap-1.5" style={{ color: m.color }}>
-                    {m.icon}
-                    <span className="text-sm font-bold font-display">{m.value}</span>
-                  </div>
-                  <span className="text-[10px]" style={{ color: 'var(--text-muted)' }}>{m.label}</span>
-                </div>
-              ))}
-            </div>
-
-            {/* Module grid */}
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 p-5">
-              {[
-                { icon: '📊', title: '30 Leads in 30 Days',    tag: 'CORE',  color: '#3B82F6' },
-                { icon: '🤖', title: 'Plug & Play AI Agents',  tag: 'CORE',  color: '#8B5CF6' },
-                { icon: '🚀', title: 'Sales Machine System',    tag: 'CORE',  color: '#06B6D4' },
-                { icon: '⚡', title: 'Make.com + N8N',          tag: 'BONUS', color: '#10B981' },
-                { icon: '💼', title: 'LinkedIn Activation',     tag: 'BONUS', color: '#F59E0B' },
-                { icon: '📄', title: 'DFY Vault (14 folders)',  tag: 'VAULT', color: '#EC4899' },
-              ].map((mod) => (
-                <div key={mod.title}
-                  className="flex items-center gap-3 p-3 rounded-xl"
-                  style={{ background: `${mod.color}0D`, border: `1px solid ${mod.color}1A` }}>
-                  <span className="text-lg flex-shrink-0">{mod.icon}</span>
-                  <div className="min-w-0">
-                    <p className="text-xs font-semibold truncate" style={{ color: 'var(--text-primary)' }}>{mod.title}</p>
-                    <span className="text-[9px] font-bold uppercase tracking-wider"
-                      style={{ color: mod.color }}>{mod.tag}</span>
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            {/* Price strip */}
-            <div className="flex items-center justify-between gap-4 px-5 py-4 mx-5 mb-5 rounded-2xl"
-              style={{
-                background: 'linear-gradient(135deg, rgba(139,92,246,0.12), rgba(59,130,246,0.08))',
-                border: '1px solid rgba(139,92,246,0.20)',
-              }}>
-              <div>
-                <p className="text-xs" style={{ color: 'var(--text-muted)' }}>Was</p>
-                <p className="text-sm font-semibold line-through" style={{ color: 'var(--text-muted)' }}>$450</p>
-              </div>
-              <div className="flex items-baseline gap-1">
-                <span className="text-xs" style={{ color: 'var(--text-muted)' }}>Today only</span>
-                <span className="text-3xl font-black font-display" style={{ color: 'var(--cta-primary)' }}>$3</span>
-              </div>
-              <button onClick={() => onCTAClick('basic')}
-                className="btn-primary px-5 py-2.5 rounded-xl text-sm font-bold font-display flex-shrink-0">
-                Get Access →
-              </button>
-            </div>
-          </div>
+          <Image
+            src="/product-bundle.png"
+            alt="Admexo Viper Lead Engine — Complete AI Agent Bundle"
+            width={960}
+            height={540}
+            priority
+            className="relative w-full h-auto rounded-2xl"
+            style={{ boxShadow: '0 24px 80px rgba(0,0,0,0.5), 0 0 0 1px rgba(139,92,246,0.12)' }}
+          />
 
           {/* Floating tags */}
           <motion.div
