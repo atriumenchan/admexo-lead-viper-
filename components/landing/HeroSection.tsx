@@ -17,7 +17,7 @@ export function HeroSection({ onCTAClick }: HeroSectionProps) {
       <div className="glow-orb w-[300px] h-[300px] top-1/2 -right-20 opacity-40"
         style={{ background: 'radial-gradient(ellipse, rgba(139,92,246,0.08) 0%, transparent 70%)' }} />
 
-      <div className="relative z-10 max-w-4xl mx-auto px-6 py-20 lg:py-28 flex flex-col items-center text-center gap-8">
+      <div className="relative z-10 max-w-4xl mx-auto px-4 md:px-6 pt-8 pb-12 md:py-20 lg:py-28 flex flex-col items-center text-center gap-5 md:gap-8">
 
         {/* Eyebrow badge */}
         <motion.div
@@ -79,7 +79,7 @@ export function HeroSection({ onCTAClick }: HeroSectionProps) {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.5, delay: 0.4 }}
-          className="flex flex-wrap items-center justify-center gap-5"
+          className="flex flex-wrap items-center justify-center gap-3 md:gap-5"
         >
           {[
             '30-Day Money-Back Guarantee',
@@ -98,7 +98,7 @@ export function HeroSection({ onCTAClick }: HeroSectionProps) {
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.5 }}
-          className="flex items-center gap-4"
+          className="flex items-center gap-3"
         >
           <div className="flex -space-x-2">
             {['#8B5CF6','#3B82F6','#06B6D4','#10B981','#F59E0B'].map((c, i) => (

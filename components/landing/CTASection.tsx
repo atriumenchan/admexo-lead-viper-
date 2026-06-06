@@ -15,11 +15,11 @@ export function CTASection({ onCTAClick }: CTASectionProps) {
   return (
     <>
       {/* Guarantee */}
-      <section ref={ref} className="py-16 px-6" style={{ background: 'var(--bg-surface)' }}>
+      <section ref={ref} className="py-8 md:py-16 px-4 md:px-6" style={{ background: 'var(--bg-surface)' }}>
         <div className="section-divider absolute top-0 left-0 right-0 relative" />
         <div className="max-w-3xl mx-auto">
           <motion.div initial={{ opacity: 0, y: 24 }} animate={inView ? { opacity: 1, y: 0 } : {}}
-            className="rounded-3xl p-8 md:p-10 text-center flex flex-col items-center gap-5 relative overflow-hidden"
+            className="rounded-3xl p-5 md:p-10 text-center flex flex-col items-center gap-4 md:gap-5 relative overflow-hidden"
             style={{
               background: 'radial-gradient(ellipse at top, rgba(16,185,129,0.08) 0%, transparent 60%), var(--bg-card)',
               border: '1px solid rgba(16,185,129,0.25)',

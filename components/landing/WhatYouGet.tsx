@@ -21,14 +21,14 @@ export function WhatYouGet() {
   const inView = useInView(ref, { once: true, margin: '-80px' })
 
   return (
-    <section ref={ref} className="py-24 px-6 relative overflow-hidden" style={{ background: 'var(--bg-base)' }}>
+    <section ref={ref} className="py-12 md:py-24 px-4 md:px-6 relative overflow-hidden" style={{ background: 'var(--bg-base)' }}>
       {/* Background glow */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] pointer-events-none"
         style={{ background: 'radial-gradient(ellipse, rgba(59,130,246,0.05) 0%, transparent 70%)', filter: 'blur(40px)' }} />
 
       <div className="max-w-7xl mx-auto relative z-10">
         <motion.div initial={{ opacity: 0, y: 24 }} animate={inView ? { opacity: 1, y: 0 } : {}}
-          className="text-center mb-16">
+          className="text-center mb-8 md:mb-16">
           <p className="text-[11px] font-bold uppercase tracking-[0.2em] mb-3" style={{ color: 'var(--cta-primary)' }}>
             Inside This AI Agent Bundle
           </p>
@@ -45,7 +45,7 @@ export function WhatYouGet() {
           initial={{ opacity: 0, y: 28 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ delay: 0.15, duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-          className="relative mb-14"
+          className="relative mb-8 md:mb-14"
         >
           <div className="absolute -inset-4 rounded-3xl pointer-events-none"
             style={{ background: 'radial-gradient(ellipse, rgba(59,130,246,0.08) 0%, transparent 70%)', filter: 'blur(24px)' }} />

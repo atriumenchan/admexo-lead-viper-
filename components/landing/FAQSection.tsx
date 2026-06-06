@@ -21,11 +21,11 @@ export function FAQSection() {
   const inView = useInView(ref, { once: true, margin: '-80px' })
 
   return (
-    <section ref={ref} className="py-24 px-6 relative" style={{ background: 'var(--bg-base)' }}>
+    <section ref={ref} className="py-12 md:py-24 px-4 md:px-6 relative" style={{ background: 'var(--bg-base)' }}>
       <div className="section-divider absolute top-0 left-0 right-0" />
       <div className="max-w-3xl mx-auto">
         <motion.div initial={{ opacity: 0, y: 24 }} animate={inView ? { opacity: 1, y: 0 } : {}}
-          className="text-center mb-14">
+          className="text-center mb-8 md:mb-14">
           <p className="text-[11px] font-bold uppercase tracking-[0.2em] mb-3" style={{ color: 'var(--accent-cyan)' }}>
             Got Questions?
           </p>

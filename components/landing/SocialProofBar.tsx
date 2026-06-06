@@ -14,7 +14,7 @@ export function SocialProofBar() {
   const inView = useInView(ref, { once: true, margin: '-60px' })
 
   return (
-    <section ref={ref} className="relative py-14 px-6 overflow-hidden" style={{ background: 'var(--bg-surface)' }}>
+    <section ref={ref} className="relative py-8 md:py-14 px-4 md:px-6 overflow-hidden" style={{ background: 'var(--bg-surface)' }}>
       {/* Top / bottom border lines */}
       <div className="section-divider absolute top-0 left-0 right-0" />
       <div className="section-divider absolute bottom-0 left-0 right-0" />
@@ -22,32 +22,32 @@ export function SocialProofBar() {
       <div className="max-w-5xl mx-auto">
         <motion.p
           initial={{ opacity: 0, y: 12 }} animate={inView ? { opacity: 1, y: 0 } : {}}
-          className="text-center text-[11px] font-bold uppercase tracking-[0.2em] mb-10"
+          className="text-center text-[11px] font-bold uppercase tracking-[0.2em] mb-6 md:mb-10"
           style={{ color: 'var(--text-muted)' }}
         >
           Results Our Students Are Already Seeing
         </motion.p>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-3 gap-2 md:gap-6">
           {stats.map((stat, i) => (
             <motion.div
               key={stat.value}
               initial={{ opacity: 0, y: 24 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ delay: i * 0.12, duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-              className="relative flex flex-col items-center text-center p-6 rounded-2xl"
+              className="relative flex flex-col items-center text-center p-3 md:p-6 rounded-2xl"
               style={{
                 background: `radial-gradient(ellipse at top, ${stat.glow} 0%, transparent 70%), var(--bg-card)`,
                 border: `1px solid ${stat.color}22`,
               }}
             >
               <span
-                className="text-3xl md:text-5xl font-black font-display mb-2 block"
+                className="text-xl md:text-5xl font-black font-display mb-1 md:mb-2 block"
                 style={{ color: stat.color, textShadow: `0 0 40px ${stat.glow}` }}
               >
                 {stat.value}
               </span>
-              <span className="text-sm" style={{ color: 'var(--text-secondary)' }}>{stat.label}</span>
+              <span className="text-[10px] md:text-sm" style={{ color: 'var(--text-secondary)' }}>{stat.label}</span>
             </motion.div>
           ))}
         </div>
@@ -55,7 +55,7 @@ export function SocialProofBar() {
         <motion.p
           initial={{ opacity: 0 }} animate={inView ? { opacity: 1 } : {}}
           transition={{ delay: 0.5 }}
-          className="text-center text-xs mt-8"
+          className="text-center text-xs mt-4 md:mt-8"
           style={{ color: 'var(--text-muted)' }}
         >
           This System Has Been Proven To Work For Coaches, Agencies, Freelancers & Business Owners

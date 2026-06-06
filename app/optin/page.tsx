@@ -27,7 +27,7 @@ export default function OptinPage() {
   return (
     <main style={{ background: 'var(--bg-base)' }}>
       <CountdownTimer />
-      <div style={{ paddingTop: '40px' }}>
+      <div style={{ paddingTop: '48px' }}>
         <HeroSection onCTAClick={openModal} />
         <SocialProofBar />
         <CheckAllBoxes onCTAClick={openModal} />
@@ -59,17 +59,17 @@ function CheckAllBoxes({ onCTAClick }: { onCTAClick: (tier?: string) => void }) 
   ]
 
   return (
-    <section ref={ref} className="py-24 px-6 relative" style={{ background: 'var(--bg-surface)' }}>
+    <section ref={ref} className="py-12 md:py-24 px-4 md:px-6 relative" style={{ background: 'var(--bg-surface)' }}>
       <div className="section-divider absolute top-0 left-0 right-0" />
       <div className="max-w-3xl mx-auto">
         <motion.div initial={{ opacity: 0, y: 24 }} animate={inView ? { opacity: 1, y: 0 } : {}}
-          className="text-center mb-12">
+          className="text-center mb-8 md:mb-12">
           <h2 className="text-2xl md:text-3xl font-black font-display" style={{ color: 'var(--text-primary)' }}>
             Check All That <span className="gradient-text-violet">Apply To You</span>:
           </h2>
         </motion.div>
 
-        <div className="flex flex-col gap-3 mb-12">
+        <div className="flex flex-col gap-3 mb-8 md:mb-12">
           {checks.map((item, i) => (
             <motion.div key={i}
               initial={{ opacity: 0, x: -20 }}
@@ -112,10 +112,10 @@ function BonusesSection() {
   ]
 
   return (
-    <section ref={ref} className="py-24 px-6 relative" style={{ background: 'var(--bg-base)' }}>
+    <section ref={ref} className="py-12 md:py-24 px-4 md:px-6 relative" style={{ background: 'var(--bg-base)' }}>
       <div className="section-divider absolute top-0 left-0 right-0" />
       <div className="max-w-4xl mx-auto">
-        <motion.div initial={{ opacity: 0, y: 24 }} animate={inView ? { opacity: 1, y: 0 } : {}} className="text-center mb-14">
+        <motion.div initial={{ opacity: 0, y: 24 }} animate={inView ? { opacity: 1, y: 0 } : {}} className="text-center mb-8 md:mb-14">
           <p className="text-[11px] font-bold uppercase tracking-[0.2em] mb-3" style={{ color: 'var(--cta-primary)' }}>Act Fast — Limited Time</p>
           <h2 className="text-2xl md:text-4xl font-black font-display mb-3" style={{ color: 'var(--text-primary)' }}>
             Fast-Action <span className="gradient-text-violet">Bonuses</span>
@@ -123,13 +123,13 @@ function BonusesSection() {
           <p className="text-sm" style={{ color: 'var(--text-secondary)' }}>These disappear when the timer hits zero</p>
         </motion.div>
 
-        <div className="flex flex-col gap-4">
+        <div className="flex flex-col gap-3 md:gap-4">
           {bonuses.map((bonus, i) => (
             <motion.div key={bonus.num}
               initial={{ opacity: 0, y: 20 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ delay: i * 0.1, duration: 0.5 }}
-              className="flex items-start gap-5 p-6 rounded-2xl"
+              className="flex items-start gap-3 md:gap-5 p-4 md:p-6 rounded-2xl"
               style={{ background: 'var(--bg-card)', border: '1px solid var(--bg-border)' }}>
               <div className="w-12 h-12 rounded-2xl flex items-center justify-center text-lg font-black flex-shrink-0"
                 style={{ background: 'rgba(139,92,246,0.12)', color: 'var(--cta-primary)', border: '1px solid rgba(139,92,246,0.25)' }}>
@@ -162,7 +162,7 @@ function BonusesSection() {
 
 function FinalCTA({ onCTAClick }: { onCTAClick: (tier?: string) => void }) {
   return (
-    <section className="py-20 px-6 relative overflow-hidden" style={{ background: 'var(--bg-surface)' }}>
+    <section className="py-10 md:py-20 px-4 md:px-6 relative overflow-hidden" style={{ background: 'var(--bg-surface)' }}>
       <div className="section-divider absolute top-0 left-0 right-0" />
       <div className="absolute inset-0 pointer-events-none"
         style={{ background: 'radial-gradient(ellipse at center, rgba(139,92,246,0.06) 0%, transparent 70%)' }} />

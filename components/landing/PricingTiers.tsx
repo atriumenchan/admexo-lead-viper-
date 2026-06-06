@@ -133,14 +133,14 @@ export function PricingTiers({ onSelect }: PricingTiersProps) {
   const inView = useInView(ref, { once: true, margin: '-80px' })
 
   return (
-    <section id="pricing" ref={ref} className="py-24 px-4" style={{ background: 'var(--bg-base)' }}>
+    <section id="pricing" ref={ref} className="py-12 md:py-24 px-3 md:px-4" style={{ background: 'var(--bg-base)' }}>
       <div className="max-w-6xl mx-auto">
 
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
-          className="text-center mb-14"
+          className="text-center mb-8 md:mb-14"
         >
           <h2 className="text-2xl md:text-4xl font-black font-display mb-3" style={{ color: 'var(--text-primary)' }}>
             Ready To Get Started?
