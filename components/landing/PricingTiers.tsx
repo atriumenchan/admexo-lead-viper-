@@ -133,7 +133,7 @@ export function PricingTiers({ onSelect }: PricingTiersProps) {
   const inView = useInView(ref, { once: true, margin: '-80px' })
 
   return (
-    <section ref={ref} className="py-24 px-4" style={{ background: 'var(--bg-base)' }}>
+    <section id="pricing" ref={ref} className="py-24 px-4" style={{ background: 'var(--bg-base)' }}>
       <div className="max-w-6xl mx-auto">
 
         {/* Header */}
