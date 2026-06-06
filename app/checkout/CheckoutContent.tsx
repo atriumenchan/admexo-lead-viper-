@@ -5,7 +5,7 @@ import { useSearchParams } from 'next/navigation'
 import { motion } from 'framer-motion'
 import { CheckCircle, Lock } from 'lucide-react'
 import { toast } from 'sonner'
-import { CountdownTimer, TIMER_BAR_HEIGHT } from '@/components/landing/CountdownTimer'
+import { CountdownTimer } from '@/components/landing/CountdownTimer'
 import { Button } from '@/components/ui/Button'
 
 type Tier = 'basic' | 'silver' | 'gold'
@@ -63,7 +63,7 @@ export default function CheckoutContent() {
   return (
     <div style={{ background: 'var(--bg-base)', minHeight: '100vh' }}>
       <CountdownTimer />
-      <div style={{ paddingTop: TIMER_BAR_HEIGHT }}>
+      <div className="pt-16">
         {/* Header */}
         <div className="text-center py-6 px-4" style={{ background: 'var(--bg-surface)', borderBottom: '1px solid var(--bg-border)' }}>
           <h1 className="text-xl md:text-2xl font-bold font-display" style={{ color: 'var(--text-primary)' }}>
