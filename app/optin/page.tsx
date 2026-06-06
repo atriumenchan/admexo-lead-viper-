@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { CountdownTimer } from '@/components/landing/CountdownTimer'
+import { CountdownTimer, TIMER_BAR_HEIGHT } from '@/components/landing/CountdownTimer'
 import { HeroSection } from '@/components/landing/HeroSection'
 import { SocialProofBar } from '@/components/landing/SocialProofBar'
 import { WhatYouGet } from '@/components/landing/WhatYouGet'
@@ -27,7 +27,7 @@ export default function OptinPage() {
   return (
     <main style={{ background: 'var(--bg-base)' }}>
       <CountdownTimer />
-      <div style={{ paddingTop: '52px' }}>
+      <div style={{ paddingTop: TIMER_BAR_HEIGHT }}>
         <HeroSection onCTAClick={openModal} />
         <SocialProofBar />
         <CheckAllBoxes onCTAClick={openModal} />
