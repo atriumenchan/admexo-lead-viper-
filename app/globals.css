@@ -1,0 +1,306 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800;1,9..40,400&family=Inter:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+/* ============================================================
+   BRAND COLOR SYSTEM — Admexo Viper Lead Engine
+   Primary palette: Deep Navy + Electric Blue + Cyan + Violet CTA
+   ============================================================ */
+:root {
+  /* ── BACKGROUNDS ── */
+  --bg-base:       #060912;
+  --bg-surface:    #0D1117;
+  --bg-elevated:   #141C2B;
+  --bg-overlay:    #1A2438;
+  --bg-border:     #1E2D45;
+  --bg-card:       #0F1623;
+
+  /* ── ELECTRIC BLUE / CYAN (primary accents) ── */
+  --accent-blue:        #3B82F6;
+  --accent-blue-bright: #60A5FA;
+  --accent-cyan:        #06B6D4;
+  --accent-cyan-dim:    rgba(6, 182, 212, 0.12);
+  --accent-blue-glow:   rgba(59, 130, 246, 0.20);
+
+  /* ── VIOLET CTA (replaces orange — pairs perfectly with navy+blue+cyan) ── */
+  --cta-primary:        #8B5CF6;
+  --cta-primary-hover:  #7C3AED;
+  --cta-primary-glow:   rgba(139, 92, 246, 0.35);
+  --cta-primary-dim:    rgba(139, 92, 246, 0.12);
+
+  /* ── GREEN (secondary CTA, success states) ── */
+  --cta-green:          #10B981;
+  --cta-green-hover:    #059669;
+  --cta-green-glow:     rgba(16, 185, 129, 0.25);
+
+  /* ── TEXT ── */
+  --text-primary:   #F1F5F9;
+  --text-secondary: #8B9EC7;
+  --text-muted:     #3D5080;
+  --text-accent:    #818CF8;
+
+  /* ── STATUS ── */
+  --status-success: #10B981;
+  --status-warning: #F59E0B;
+  --status-error:   #EF4444;
+  --status-info:    #3B82F6;
+
+  /* ── GRADIENTS ── */
+  --gradient-hero:        linear-gradient(135deg, #060912 0%, #0A0F1E 50%, #080D1A 100%);
+  --gradient-card:        linear-gradient(145deg, #0D1117, #141C2B);
+  --gradient-violet-cta:  linear-gradient(135deg, #8B5CF6, #6D28D9);
+  --gradient-blue-accent: linear-gradient(135deg, #3B82F6, #06B6D4);
+  --gradient-mesh:        radial-gradient(ellipse at 20% 50%, rgba(59,130,246,0.08) 0%, transparent 50%),
+                          radial-gradient(ellipse at 80% 20%, rgba(139,92,246,0.07) 0%, transparent 50%),
+                          radial-gradient(ellipse at 50% 80%, rgba(6,182,212,0.06) 0%, transparent 50%);
+  --gradient-glow-blue:   radial-gradient(ellipse at top, rgba(59,130,246,0.12) 0%, transparent 70%);
+}
+
+/* ── TAILWIND V4 TOKENS ── */
+@theme inline {
+  --color-bg-base:        var(--bg-base);
+  --color-bg-surface:     var(--bg-surface);
+  --color-bg-elevated:    var(--bg-elevated);
+  --color-bg-overlay:     var(--bg-overlay);
+  --color-bg-border:      var(--bg-border);
+  --color-accent-blue:    var(--accent-blue);
+  --color-accent-cyan:    var(--accent-cyan);
+  --color-cta-primary:    var(--cta-primary);
+  --color-cta-green:      var(--cta-green);
+  --color-text-primary:   var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted:     var(--text-muted);
+  --color-text-accent:    var(--text-accent);
+
+  --font-display: 'DM Sans', sans-serif;
+  --font-body:    'Inter', sans-serif;
+  --font-sans:    'Inter', sans-serif;
+
+  --shadow-violet-glow: 0 0 32px var(--cta-primary-glow);
+  --shadow-blue-glow:   0 0 24px var(--accent-blue-glow);
+  --shadow-cyan-glow:   0 0 20px var(--accent-cyan-dim);
+}
+
+/* ── RESET ── */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  font-family: 'Inter', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── FONT HELPERS ── */
+.font-display { font-family: 'DM Sans', sans-serif; }
+
+/* ── GRADIENT TEXT ── */
+.gradient-text {
+  background: var(--gradient-blue-accent);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.gradient-text-violet {
+  background: linear-gradient(135deg, #A78BFA, #818CF8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.gradient-text-white {
+  background: linear-gradient(135deg, #FFFFFF, #CBD5E1);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── BUTTONS ── */
+.btn-primary {
+  background: var(--gradient-violet-cta);
+  box-shadow: 0 0 32px var(--cta-primary-glow), inset 0 1px 0 rgba(255,255,255,0.15);
+  transition: all 0.2s ease;
+  color: white;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 100%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.08), transparent);
+  transition: left 0.4s ease;
+}
+.btn-primary:hover::before { left: 100%; }
+.btn-primary:hover {
+  box-shadow: 0 0 48px var(--cta-primary-glow), 0 8px 32px rgba(109,40,217,0.4), inset 0 1px 0 rgba(255,255,255,0.2);
+  transform: translateY(-1px) scale(1.02);
+}
+.btn-primary:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+.btn-blue {
+  background: var(--gradient-blue-accent);
+  box-shadow: 0 0 24px var(--accent-blue-glow), inset 0 1px 0 rgba(255,255,255,0.1);
+  transition: all 0.2s ease;
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+}
+.btn-blue:hover {
+  box-shadow: 0 0 36px var(--accent-blue-glow);
+  transform: translateY(-1px) scale(1.02);
+}
+
+.btn-ghost {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.1);
+  color: var(--text-secondary);
+  transition: all 0.2s ease;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+}
+.btn-ghost:hover {
+  background: rgba(255,255,255,0.08);
+  border-color: var(--accent-blue);
+  color: var(--text-primary);
+}
+
+.btn-green {
+  background: linear-gradient(135deg, #10B981, #059669);
+  box-shadow: 0 0 24px var(--cta-green-glow);
+  color: white; font-weight: 700;
+  transition: all 0.2s ease; cursor: pointer;
+}
+.btn-green:hover {
+  box-shadow: 0 0 40px var(--cta-green-glow);
+  transform: translateY(-1px) scale(1.02);
+}
+
+/* ── CARD HOVER ── */
+.card-hover {
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+.card-hover:hover {
+  border-color: rgba(139,92,246,0.5) !important;
+  box-shadow: 0 0 24px rgba(139,92,246,0.12), 0 8px 32px rgba(0,0,0,0.3);
+  transform: translateY(-3px);
+}
+
+/* ── HERO BG ── */
+.hero-bg {
+  background: var(--gradient-hero);
+  position: relative;
+  overflow: hidden;
+}
+.hero-bg::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: var(--gradient-mesh);
+  pointer-events: none; z-index: 0;
+}
+.hero-bg::after {
+  content: '';
+  position: absolute; inset: 0;
+  background-image:
+    radial-gradient(circle at 15% 50%, rgba(139,92,246,0.04) 0%, transparent 50%),
+    radial-gradient(circle at 85% 30%, rgba(59,130,246,0.05) 0%, transparent 40%);
+  pointer-events: none; z-index: 0;
+}
+
+/* ── NOISE TEXTURE ── */
+.noise-overlay::after {
+  content: '';
+  position: absolute; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none; z-index: 1; opacity: 0.04;
+}
+
+/* ── GLOW ORBS (decorative) ── */
+.glow-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  pointer-events: none;
+}
+
+/* ── GLASS CARD ── */
+.glass-card {
+  background: rgba(13,17,23,0.7);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255,255,255,0.06);
+}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--bg-base); }
+::-webkit-scrollbar-thumb { background: var(--bg-elevated); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--cta-primary); }
+
+/* ── PHONE INPUT ── */
+.PhoneInputInput {
+  background: transparent !important;
+  color: var(--text-primary) !important;
+  border: none !important;
+  outline: none !important;
+  padding: 0.5rem !important;
+  width: 100% !important;
+  font-size: 0.875rem !important;
+}
+.PhoneInputCountrySelect {
+  background: var(--bg-elevated) !important;
+  color: var(--text-primary) !important;
+  border: none !important;
+}
+
+/* ── SECTION DIVIDER ── */
+.section-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--bg-border), transparent);
+}
+
+/* ── GRADIENT BORDER ── */
+.gradient-border {
+  position: relative;
+}
+.gradient-border::before {
+  content: '';
+  position: absolute; inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(139,92,246,0.5), rgba(59,130,246,0.3), rgba(6,182,212,0.2));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* ── ANIMATED BADGE ── */
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 8px rgba(139,92,246,0.4); }
+  50% { box-shadow: 0 0 20px rgba(139,92,246,0.7); }
+}
+.badge-pulse { animation: pulse-glow 2s ease-in-out infinite; }
+
+/* ── SHINE ANIMATION ── */
+@keyframes shine {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+.text-shine {
+  background: linear-gradient(90deg, var(--text-secondary) 0%, var(--text-primary) 40%, var(--cta-primary) 60%, var(--text-secondary) 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shine 4s linear infinite;
+}
+
+/* ── FAQ DETAILS ── */
+details summary { cursor: pointer; list-style: none; }
+details summary::-webkit-details-marker { display: none; }

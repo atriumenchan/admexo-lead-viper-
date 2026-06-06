@@ -1,0 +1,382 @@
+-- ============================================================
+-- Admexo Viper Lead Engine — COMPLETE DATABASE SCHEMA
+-- ============================================================
+-- HOW TO USE THIS FILE:
+--   1. Log into your Supabase project at https://supabase.com/dashboard
+--   2. Navigate to: SQL Editor (left sidebar)
+--   3. Click "New query"
+--   4. Paste this ENTIRE file into the editor
+--   5. Click "Run" (or press Ctrl+Enter)
+--   6. Verify: go to Table Editor and confirm all tables were created
+--   7. Then go to Authentication > Email Templates and customize as needed
+--   8. Set up your Stripe price IDs in the products table (UPDATE statements at bottom)
+-- ============================================================
+
+
+-- ============================================================
+-- EXTENSIONS
+-- ============================================================
+CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
+CREATE EXTENSION IF NOT EXISTS "pgcrypto";
+
+
+-- ============================================================
+-- TABLE: profiles
+-- Extends Supabase auth.users with display info
+-- ============================================================
+CREATE TABLE IF NOT EXISTS public.profiles (
+  id            UUID PRIMARY KEY REFERENCES auth.users(id) ON DELETE CASCADE,
+  first_name    TEXT,
+  last_name     TEXT,
+  email         TEXT NOT NULL,
+  avatar_url    TEXT,
+  created_at    TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at    TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+-- Index for email lookups (used by webhook to find user after purchase)
+CREATE INDEX IF NOT EXISTS idx_profiles_email ON public.profiles(email);
+
+-- ============================================================
+-- TABLE: leads
+-- Captures every optin form submission from /optin page
+-- ============================================================
+CREATE TABLE IF NOT EXISTS public.leads (
+  id            UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+  first_name    TEXT NOT NULL,
+  last_name     TEXT NOT NULL,
+  email         TEXT NOT NULL,
+  mobile        TEXT NOT NULL,
+  country_code  TEXT NOT NULL DEFAULT '+1',
+  profession    TEXT NOT NULL,
+  utm_source    TEXT,
+  utm_medium    TEXT,
+  utm_campaign  TEXT,
+  converted     BOOLEAN NOT NULL DEFAULT FALSE,
+  created_at    TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS idx_leads_email     ON public.leads(email);
+CREATE INDEX IF NOT EXISTS idx_leads_converted ON public.leads(converted);
+
+-- ============================================================
+-- TABLE: products
+-- Stores the main products and order bumps (manually configured)
+-- ============================================================
+CREATE TABLE IF NOT EXISTS public.products (
+  id              UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+  name            TEXT NOT NULL,
+  slug            TEXT NOT NULL UNIQUE,
+  description     TEXT,
+  price_cents     INTEGER NOT NULL,
+  stripe_price_id TEXT,
+  tier            TEXT,      -- 'basic' | 'silver' | 'gold' | NULL (for bumps)
+  is_bump         BOOLEAN NOT NULL DEFAULT FALSE,
+  created_at      TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS idx_products_slug ON public.products(slug);
+
+-- ============================================================
+-- TABLE: orders
+-- One row per Stripe Checkout Session initiated
+-- ============================================================
+CREATE TABLE IF NOT EXISTS public.orders (
+  id                         UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+  lead_id                    UUID NOT NULL REFERENCES public.leads(id),
+  user_id                    UUID REFERENCES auth.users(id),
+  stripe_session_id          TEXT NOT NULL UNIQUE,
+  stripe_payment_intent_id   TEXT,
+  tier                       TEXT NOT NULL,
+  amount_cents               INTEGER NOT NULL,
+  status                     TEXT NOT NULL DEFAULT 'pending'
+                             CHECK (status IN ('pending','completed','failed','refunded')),
+  bump_funnel_copy           BOOLEAN NOT NULL DEFAULT FALSE,
+  bump_ai_prompts            BOOLEAN NOT NULL DEFAULT FALSE,
+  created_at                 TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at                 TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS idx_orders_lead_id            ON public.orders(lead_id);
+CREATE INDEX IF NOT EXISTS idx_orders_stripe_session_id  ON public.orders(stripe_session_id);
+CREATE INDEX IF NOT EXISTS idx_orders_stripe_payment_intent ON public.orders(stripe_payment_intent_id);
+CREATE INDEX IF NOT EXISTS idx_orders_status             ON public.orders(status);
+
+-- ============================================================
+-- TABLE: memberships
+-- Created when order completes. Controls dashboard access.
+-- ============================================================
+CREATE TABLE IF NOT EXISTS public.memberships (
+  id                UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+  user_id           UUID NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
+  order_id          UUID NOT NULL REFERENCES public.orders(id),
+  tier              TEXT NOT NULL CHECK (tier IN ('basic','silver','gold')),
+  is_active         BOOLEAN NOT NULL DEFAULT TRUE,
+  bump_funnel_copy  BOOLEAN NOT NULL DEFAULT FALSE,
+  bump_ai_prompts   BOOLEAN NOT NULL DEFAULT FALSE,
+  created_at        TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at        TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS idx_memberships_user_id   ON public.memberships(user_id);
+CREATE INDEX IF NOT EXISTS idx_memberships_is_active ON public.memberships(is_active);
+
+-- ============================================================
+-- TABLE: course_blocks
+-- Powers the dashboard grid. Rows for each block/folder.
+-- ============================================================
+CREATE TABLE IF NOT EXISTS public.course_blocks (
+  id              UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+  title           TEXT NOT NULL,
+  description     TEXT NOT NULL DEFAULT '',
+  section         TEXT NOT NULL,   -- 'core' | 'bonus' | 'bump' | 'vault'
+  slug            TEXT NOT NULL UNIQUE,
+  thumbnail_url   TEXT,
+  resource_count  INTEGER NOT NULL DEFAULT 0,
+  required_tier   TEXT NOT NULL DEFAULT 'basic' CHECK (required_tier IN ('basic','silver','gold')),
+  requires_bump   TEXT,            -- 'bump_funnel_copy' | 'bump_ai_prompts' | NULL
+  sort_order      INTEGER NOT NULL DEFAULT 0,
+  created_at      TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS idx_course_blocks_section ON public.course_blocks(section);
+CREATE INDEX IF NOT EXISTS idx_course_blocks_slug    ON public.course_blocks(slug);
+
+-- ============================================================
+-- TABLE: webhook_events
+-- Idempotency log for Stripe webhooks
+-- ============================================================
+CREATE TABLE IF NOT EXISTS public.webhook_events (
+  id               UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+  stripe_event_id  TEXT NOT NULL UNIQUE,
+  event_type       TEXT NOT NULL,
+  payload          JSONB NOT NULL,
+  processed        BOOLEAN NOT NULL DEFAULT FALSE,
+  created_at       TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS idx_webhook_events_stripe_event_id ON public.webhook_events(stripe_event_id);
+CREATE INDEX IF NOT EXISTS idx_webhook_events_processed       ON public.webhook_events(processed);
+
+
+-- ============================================================
+-- TRIGGERS
+-- ============================================================
+
+-- Auto-create profile row when a new auth user signs up
+CREATE OR REPLACE FUNCTION public.handle_new_user()
+RETURNS TRIGGER
+LANGUAGE plpgsql
+SECURITY DEFINER SET search_path = public
+AS $$
+BEGIN
+  INSERT INTO public.profiles (id, email, first_name, last_name)
+  VALUES (
+    NEW.id,
+    NEW.email,
+    NEW.raw_user_meta_data ->> 'first_name',
+    NEW.raw_user_meta_data ->> 'last_name'
+  )
+  ON CONFLICT (id) DO UPDATE SET
+    email      = EXCLUDED.email,
+    updated_at = NOW();
+  RETURN NEW;
+END;
+$$;
+
+DROP TRIGGER IF EXISTS on_auth_user_created ON auth.users;
+CREATE TRIGGER on_auth_user_created
+  AFTER INSERT ON auth.users
+  FOR EACH ROW EXECUTE FUNCTION public.handle_new_user();
+
+-- Auto-update updated_at timestamps
+CREATE OR REPLACE FUNCTION public.update_updated_at()
+RETURNS TRIGGER
+LANGUAGE plpgsql
+AS $$
+BEGIN
+  NEW.updated_at = NOW();
+  RETURN NEW;
+END;
+$$;
+
+DROP TRIGGER IF EXISTS set_profiles_updated_at ON public.profiles;
+CREATE TRIGGER set_profiles_updated_at
+  BEFORE UPDATE ON public.profiles
+  FOR EACH ROW EXECUTE FUNCTION public.update_updated_at();
+
+DROP TRIGGER IF EXISTS set_orders_updated_at ON public.orders;
+CREATE TRIGGER set_orders_updated_at
+  BEFORE UPDATE ON public.orders
+  FOR EACH ROW EXECUTE FUNCTION public.update_updated_at();
+
+DROP TRIGGER IF EXISTS set_memberships_updated_at ON public.memberships;
+CREATE TRIGGER set_memberships_updated_at
+  BEFORE UPDATE ON public.memberships
+  FOR EACH ROW EXECUTE FUNCTION public.update_updated_at();
+
+
+-- ============================================================
+-- ROW LEVEL SECURITY (RLS)
+-- ============================================================
+
+ALTER TABLE public.profiles        ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.leads           ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.products        ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.orders          ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.memberships     ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.course_blocks   ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.webhook_events  ENABLE ROW LEVEL SECURITY;
+
+-- PROFILES: users can read/update their own profile
+CREATE POLICY "Users can view own profile"
+  ON public.profiles FOR SELECT
+  USING (auth.uid() = id);
+
+CREATE POLICY "Users can update own profile"
+  ON public.profiles FOR UPDATE
+  USING (auth.uid() = id);
+
+-- Service role can do everything on profiles (for webhook)
+CREATE POLICY "Service role full access to profiles"
+  ON public.profiles FOR ALL
+  USING (auth.role() = 'service_role');
+
+-- LEADS: only service role (API routes) can insert/read
+CREATE POLICY "Service role full access to leads"
+  ON public.leads FOR ALL
+  USING (auth.role() = 'service_role');
+
+-- PRODUCTS: anyone can read (for checkout page display)
+CREATE POLICY "Anyone can read products"
+  ON public.products FOR SELECT
+  USING (TRUE);
+
+CREATE POLICY "Service role can manage products"
+  ON public.products FOR ALL
+  USING (auth.role() = 'service_role');
+
+-- ORDERS: users can see their own orders; service role can manage all
+CREATE POLICY "Users can view own orders"
+  ON public.orders FOR SELECT
+  USING (auth.uid() = user_id);
+
+CREATE POLICY "Service role full access to orders"
+  ON public.orders FOR ALL
+  USING (auth.role() = 'service_role');
+
+-- MEMBERSHIPS: users can read their own membership
+CREATE POLICY "Users can view own memberships"
+  ON public.memberships FOR SELECT
+  USING (auth.uid() = user_id);
+
+CREATE POLICY "Service role full access to memberships"
+  ON public.memberships FOR ALL
+  USING (auth.role() = 'service_role');
+
+-- COURSE BLOCKS: authenticated users can read all blocks
+-- (lock state is enforced in application code, not RLS)
+CREATE POLICY "Authenticated users can read course blocks"
+  ON public.course_blocks FOR SELECT
+  USING (auth.role() = 'authenticated');
+
+CREATE POLICY "Service role can manage course blocks"
+  ON public.course_blocks FOR ALL
+  USING (auth.role() = 'service_role');
+
+-- WEBHOOK EVENTS: only service role
+CREATE POLICY "Service role full access to webhook events"
+  ON public.webhook_events FOR ALL
+  USING (auth.role() = 'service_role');
+
+
+-- ============================================================
+-- SEED DATA — PRODUCTS
+-- ============================================================
+INSERT INTO public.products (name, slug, description, price_cents, tier, is_bump) VALUES
+  ('Admexo Viper Lead Engine — Basic',  'basic',          'Core AI Lead Generation System',               300,  'basic',  FALSE),
+  ('Admexo Viper Lead Engine — Silver', 'silver',         'Full AI Lead System with Automation Mastery',  4700, 'silver', FALSE),
+  ('Admexo Viper Lead Engine — Gold',   'gold',           'Complete VIP Access with Live Coaching',        9700, 'gold',   FALSE),
+  ('AI Funnel Copy Creation Agent', 'bump-funnel-copy', 'Build your entire funnel copy in minutes',  1200, NULL,     TRUE),
+  ('AI Prompts That Build Your Offer For Me', 'bump-ai-prompts', 'Extract and position your offer with AI',   1700, NULL,     TRUE)
+ON CONFLICT (slug) DO NOTHING;
+
+
+-- ============================================================
+-- SEED DATA — COURSE BLOCKS
+-- ============================================================
+INSERT INTO public.course_blocks (title, description, section, slug, resource_count, required_tier, requires_bump, sort_order) VALUES
+  -- CORE BLOCKS
+  ('30 Leads In 30 Days AI Agent',    'The complete AI-powered system to fill your calendar with 30 qualified leads in 30 days.',   'core',  '30-leads-30-days',   0, 'basic',  NULL,                1),
+  ('Plug & Play AI Agents',            'Ready-to-display AI agents you can plug into your business today.',                          'core',  'plug-play-agents',   0, 'basic',  NULL,                2),
+  ('Sales Machine',                    'Build a self-running sales machine that closes deals on autopilot.',                         'core',  'sales-machine',      0, 'basic',  NULL,                3),
+
+  -- BONUSES
+  ('Make.com & N8N AI Agent Creation','Build powerful AI agents using Make.com and N8N — zero code required.',                      'bonus', 'make-n8n',           0, 'silver', NULL,                4),
+  ('Waalaxy LinkedIn Activation',     'Activate your LinkedIn presence with Waalaxy automation.',                                   'bonus', 'waalaxy-linkedin',   0, 'silver', NULL,                5),
+
+  -- ORDER BUMPS
+  ('AI Funnel Copy Creation Agent',   'Generate full funnel copy — landing pages, micro-offers, order bumps, and high-ticket videos.','bump', 'ai-funnel-copy',    0, 'basic',  'bump_funnel_copy',  6),
+  ('AI Prompts That Build Your Offer For You', 'Extract a profitable $1K–$18K offer from your expertise in 24 hours.',              'bump', 'ai-prompts-offer',   0, 'basic',  'bump_ai_prompts',   7),
+
+  -- VAULT FOLDERS
+  ('Landing Pages & Funnel Templates',       '10 ready-to-deploy landing page and funnel templates.',              'vault', 'landing-pages',       10, 'basic',  NULL,  10),
+  ('500+ Meta Ads Editable Templates',        '6 packs of Meta ads templates editable in Canva.',                  'vault', 'meta-ads',             6, 'basic',  NULL,  11),
+  ('Ad Copies & Creatives Vault',             '7 battle-tested ad copy angles and creative bundles.',              'vault', 'ad-copies',            7, 'basic',  NULL,  12),
+  ('Outreach & Cold Email Scripts',           '2 complete outreach script packs for DMs and cold email.',          'vault', 'outreach',             2, 'basic',  NULL,  13),
+  ('Email Follow-Up Sequences',               '2 plug-and-play email nurture sequences.',                          'vault', 'email-followup',       2, 'basic',  NULL,  14),
+  ('n8n Automation Workflows',                '1 complete n8n automation workflow library.',                       'vault', 'n8n-workflows',        1, 'basic',  NULL,  15),
+  ('1,000+ AI Ads To Model',                  '1 database of 1,000+ top-performing AI ads to swipe.',              'vault', 'ai-ads-model',         1, 'silver', NULL,  16),
+  ('AI Prompt Vault Lead Gen Edition',        '3 AI prompt packs specifically for lead generation.',               'vault', 'ai-prompt-vault',      3, 'basic',  NULL,  17),
+  ('CRM Tracking & Ads Targeting',            '3 CRM tracking templates and ads targeting frameworks.',            'vault', 'crm-tracking',         3, 'silver', NULL,  18),
+  ('Tripwire Upsell & Booking Funnels',       '3 complete tripwire and booking funnel templates.',                 'vault', 'tripwire-funnels',     3, 'silver', NULL,  19),
+  ('AI Lead Scoring & Qualification Bots',    '2 AI bots to score and qualify inbound leads automatically.',       'vault', 'ai-lead-scoring',      2, 'gold',   NULL,  20),
+  ('LinkedIn Lead Hunter Chrome Extension',   '1 Chrome extension for automated LinkedIn lead finding.',           'vault', 'linkedin-hunter',      1, 'gold',   NULL,  21),
+  ('Content Calendar & Sales Closing Scripts','3 ready-to-deploy content calendars and closing script bundles.',   'vault', 'content-calendar',     3, 'silver', NULL,  22),
+  ('VIP Mastermind + Live Strategy Calls',    '2 monthly VIP mastermind access bundles with live call recordings.','vault', 'vip-mastermind',       2, 'gold',   NULL,  23)
+ON CONFLICT (slug) DO NOTHING;
+
+
+-- ============================================================
+-- UPDATE STRIPE PRICE IDs AFTER CREATING PRODUCTS IN STRIPE
+-- Run these UPDATE statements once you have your Stripe price IDs:
+-- ============================================================
+
+-- UPDATE public.products SET stripe_price_id = 'price_XXXX' WHERE slug = 'basic';
+-- UPDATE public.products SET stripe_price_id = 'price_XXXX' WHERE slug = 'silver';
+-- UPDATE public.products SET stripe_price_id = 'price_XXXX' WHERE slug = 'gold';
+-- UPDATE public.products SET stripe_price_id = 'price_XXXX' WHERE slug = 'bump-funnel-copy';
+-- UPDATE public.products SET stripe_price_id = 'price_XXXX' WHERE slug = 'bump-ai-prompts';
+
+
+-- ============================================================
+-- VERIFICATION QUERIES
+-- Run these after the schema is created to verify everything:
+-- ============================================================
+
+-- SELECT table_name FROM information_schema.tables WHERE table_schema = 'public' ORDER BY table_name;
+-- SELECT COUNT(*) FROM public.products;       -- Should be 5
+-- SELECT COUNT(*) FROM public.course_blocks;  -- Should be 22
+
+-- ============================================================
+-- NOTES FOR PRODUCTION
+-- ============================================================
+-- 1. Authentication emails: Go to Auth > Email Templates and customize
+--    the "Confirm signup" and "Magic Link" emails with your branding.
+--
+-- 2. Redirect URLs: Go to Auth > URL Configuration and add:
+--    - Site URL: https://admexo.com
+--    - Redirect URLs: https://admexo.com/dashboard
+--                     https://admexo.com/login
+--
+-- 3. Storage (optional): If you want to store course thumbnails in
+--    Supabase Storage, create a bucket called "thumbnails" and update
+--    the thumbnail_url values in course_blocks.
+--
+-- 4. Stripe Webhook: Configure the Stripe webhook endpoint to:
+--    https://admexo.com/api/webhooks/stripe
+--    Events to listen to:
+--    - checkout.session.completed
+--    - payment_intent.payment_failed
+--    - charge.refunded
+-- ============================================================
