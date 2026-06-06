@@ -2,8 +2,7 @@
 
 import { motion, useInView } from 'framer-motion'
 import { useRef } from 'react'
-import { CheckCircle2, X } from 'lucide-react'
-import { Button } from '@/components/ui/Button'
+import { CheckCircle2, X, Star } from 'lucide-react'
 
 interface PricingTiersProps {
   onSelect: (tier: string) => void
@@ -12,70 +11,120 @@ interface PricingTiersProps {
 const tiers = [
   {
     id: 'basic',
-    name: 'Basic',
+    name: 'AI Lead System\nBasic',
     price: 3,
-    originalPrice: 97,
+    originalPrice: 197,
     badge: null,
-    description: 'Get started with the core AI lead generation system',
     features: [
-      '30 Leads In 30 Days AI Agent',
-      'Plug & Play AI Agents',
-      'Sales Machine System',
-      '500+ Meta Ads Templates',
-      'Done-For-You Vault Access',
-      'Lifetime Updates',
+      '30 Qualified Leads in 30 Days System',
+      'AI Lead Generation Training (Basic)',
+      'Done-For-You Lead Magnet Template',
+      'Email Swipe Copy (3 emails)',
+      'Basic Canva Ad Templates',
+      '100% Iron Clad 30-Day Money Back Guarantee',
+      'Instant Download Access',
+      'Basic Customization Options',
+      'Video Tutorials (Basic)',
+      'Monthly Support Access',
     ],
-    missing: ['Make.com & N8N Masterclass', 'Priority Support'],
-    cta: 'Get Basic — $3',
+    missing: [
+      'Advanced AI Lead Generation Training',
+      'Done-For-You Facebook Ad Campaigns',
+      'LinkedIn Outreach Automation Scripts',
+      '30-Day Step-By-Step Action Plan',
+      'Weekly Live Q&A Calls',
+      'Private Community Access',
+      'Commercial Use License',
+      'Unlimited Client Use',
+      'Fast Action Bonuses',
+      'Step By Step Training',
+      'Early Access to New AI Updates',
+    ],
+    vipBonuses: [],
+    cta: 'BUY NOW',
     featured: false,
+    ctaColor: '#10B981',
     accentColor: '#3B82F6',
   },
   {
-    id: 'silver',
-    name: 'Silver',
-    price: 9,
-    originalPrice: 197,
-    badge: 'MOST POPULAR',
-    description: 'The complete system for serious lead generators',
+    id: 'gold',
+    name: 'AI Lead System\nGold',
+    price: 15,
+    originalPrice: 457,
+    badge: '★ MOST POPULAR — 87% CHOOSE THIS',
     features: [
-      '30 Leads In 30 Days AI Agent',
-      'Plug & Play AI Agents',
-      'Sales Machine System',
-      '500+ Meta Ads Templates',
-      'Done-For-You Vault Access',
-      'Make.com & N8N AI Masterclass',
-      'Waalaxy LinkedIn Activation',
-      'Canvas Ad Creative Vault',
-      '100+ Lead Scripts & Templates',
-      'Lifetime Updates + Support',
+      '30 Qualified Leads in 30 Days System',
+      'Advanced AI Lead Generation Training',
+      'Done-For-You Lead Magnet Template',
+      'Email Swipe Copy (10 emails)',
+      'Premium Canva Ad Templates',
+      'Advanced AI Prospecting Scripts',
+      'Done-For-You Facebook Ad Campaigns',
+      'LinkedIn Outreach Automation Scripts',
+      '30-Day Step-By-Step Action Plan',
+      'Weekly Live Q&A Calls',
+      'Private Community Access',
+      'Commercial Use License',
+      'Unlimited Client Use',
+      'Fast Action Bonuses',
+      'Step By Step Training (Advanced)',
+      'Early Access to New AI Updates',
+      '100% Iron Clad 30-Day Money Back Guarantee',
+      'Instant Download Access',
+      'Lifetime Access',
     ],
     missing: [],
-    cta: 'Get Silver — $9',
+    vipBonuses: [
+      'VIP BONUS 1 – AI Appointment Setter Scripts (Value $297)',
+      'VIP BONUS 2 – Ultimate Lead Gen Starter Guide (Value $197)',
+      'VIP BONUS 3 – ChatGPT Prompts for Client Outreach (Value $297)',
+      'VIP BONUS 4 – Stock Photos & Ad Creatives Pack (Value $497)',
+      'VIP BONUS 5 – Guide For $10K/Month Agency (Value $297)',
+      'VIP BONUS 6 – 500+ AI Business Prompts (Value $397)',
+      'VIP BONUS 7 – Commercial Use License (Value $697)',
+    ],
+    cta: 'BUY NOW',
     featured: true,
-    accentColor: '#8B5CF6',
+    ctaColor: '#F97316',
+    accentColor: '#F97316',
   },
   {
-    id: 'gold',
-    name: 'Gold',
-    price: 15,
-    originalPrice: 450,
-    badge: 'FULL ACCESS',
-    description: 'Complete VIP experience with live coaching',
+    id: 'silver',
+    name: 'AI Lead System\nSilver',
+    price: 9,
+    originalPrice: 297,
+    badge: null,
     features: [
-      'Everything in Silver',
-      'VIP Mastermind Access',
-      'Live Strategy Calls (Monthly)',
-      '1-on-1 Onboarding Session',
-      'AI Lead Scoring & Qualification Bots',
-      'LinkedIn Lead Hunter Chrome Extension',
-      'Priority Support (24hr response)',
-      'Tripwire & Booking Funnel Templates',
-      'CRM Tracking & Ads Targeting System',
+      '30 Qualified Leads in 30 Days System',
+      'AI Lead Generation Training (Intermediate)',
+      'Done-For-You Lead Magnet Template',
+      'Email Swipe Copy (7 emails)',
+      'Standard Canva Ad Templates',
+      'Advanced AI Prospecting Scripts',
+      'LinkedIn Outreach Automation Scripts',
+      '30-Day Money Back Guarantee',
+      'Step By Step Training',
+      '100% Iron Clad 30-Day Money Back Guarantee',
+      'Instant Download Access',
     ],
-    missing: [],
-    cta: 'Get Gold — $15',
+    missing: [
+      'Done-For-You Facebook Ad Campaigns',
+      'Weekly Live Q&A Calls',
+      'Private Community Access',
+      'Commercial Use License',
+      'Unlimited Client Use',
+      'Early Access to New AI Updates',
+    ],
+    vipBonuses: [
+      'VIP BONUS 1 – Lead Gen Starter Guide (Value $197)',
+      'VIP BONUS 2 – ChatGPT Prompts for Client Outreach (Value $297)',
+      'VIP BONUS 3 – Stock Photos & Ad Creatives Pack (Value $497)',
+      'VIP BONUS 4 – 500+ AI Business Prompts (Value $397)',
+    ],
+    cta: 'BUY NOW',
     featured: false,
-    accentColor: '#06B6D4',
+    ctaColor: '#10B981',
+    accentColor: '#8B5CF6',
   },
 ]
 
@@ -84,105 +133,130 @@ export function PricingTiers({ onSelect }: PricingTiersProps) {
   const inView = useInView(ref, { once: true, margin: '-80px' })
 
   return (
-    <section ref={ref} className="py-24 px-6" style={{ background: 'var(--bg-base)' }}>
+    <section ref={ref} className="py-24 px-4" style={{ background: 'var(--bg-base)' }}>
       <div className="max-w-6xl mx-auto">
-        <motion.div initial={{ opacity: 0, y: 24 }} animate={inView ? { opacity: 1, y: 0 } : {}}
-          className="text-center mb-16">
-          <p className="text-[11px] font-bold uppercase tracking-[0.2em] mb-3" style={{ color: 'var(--cta-primary)' }}>
+
+        {/* Header */}
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          animate={inView ? { opacity: 1, y: 0 } : {}}
+          className="text-center mb-14"
+        >
+          <h2 className="text-2xl md:text-4xl font-black font-display mb-3" style={{ color: 'var(--text-primary)' }}>
             Ready To Get Started?
-          </p>
-          <h2 className="text-2xl md:text-4xl font-black font-display mb-4" style={{ color: 'var(--text-primary)' }}>
-            Choose Your <span className="gradient-text">Access Level</span>
           </h2>
-          <p className="text-base" style={{ color: 'var(--text-secondary)' }}>
-            100% Risk-Free. 30-Day Money-Back Guarantee. One-Time Payment.
+          <p className="text-sm" style={{ color: 'var(--text-secondary)' }}>
+            Pick the plan that best suits your requirements right now…
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 items-end">
+        {/* Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 items-start">
           {tiers.map((tier, i) => (
             <motion.div
               key={tier.id}
               initial={{ opacity: 0, y: 32 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ delay: i * 0.12, duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-              className={`relative flex flex-col rounded-3xl overflow-hidden transition-all duration-300 ${tier.featured ? 'md:-mt-4' : ''}`}
+              className={`relative flex flex-col rounded-2xl overflow-hidden ${tier.featured ? 'md:-mt-4 md:mb-0' : 'md:mt-2'}`}
               style={{
-                background: tier.featured
-                  ? `radial-gradient(ellipse at top, ${tier.accentColor}15 0%, transparent 60%), var(--bg-card)`
-                  : 'var(--bg-card)',
-                border: tier.featured
-                  ? `2px solid ${tier.accentColor}60`
-                  : `1px solid var(--bg-border)`,
+                background: '#FFFFFF',
+                border: tier.featured ? `3px solid ${tier.accentColor}` : '2px solid #E5E7EB',
                 boxShadow: tier.featured
-                  ? `0 0 60px ${tier.accentColor}20, 0 24px 80px rgba(0,0,0,0.4)`
-                  : '0 8px 40px rgba(0,0,0,0.3)',
+                  ? `0 0 0 4px ${tier.accentColor}22, 0 24px 60px rgba(0,0,0,0.35)`
+                  : '0 8px 30px rgba(0,0,0,0.15)',
               }}
             >
-              {/* Badge */}
+              {/* Featured badge */}
               {tier.badge && (
-                <div className="text-center py-2.5 text-xs font-black uppercase tracking-widest"
-                  style={{ background: tier.accentColor, color: 'white' }}>
-                  ✦ {tier.badge}
+                <div className="text-center py-2.5 text-xs font-black uppercase tracking-wide"
+                  style={{ background: tier.accentColor, color: 'white', letterSpacing: '0.08em' }}>
+                  {tier.badge}
                 </div>
               )}
 
-              <div className="p-7 flex flex-col flex-1">
-                {/* Tier name */}
-                <div className="flex items-center justify-between mb-1">
-                  <h3 className="text-base font-black font-display" style={{ color: 'var(--text-primary)' }}>
-                    {tier.name}
-                  </h3>
-                  <div className="w-2 h-2 rounded-full" style={{ background: tier.accentColor, boxShadow: `0 0 8px ${tier.accentColor}` }} />
-                </div>
-                <p className="text-sm mb-5" style={{ color: 'var(--text-secondary)' }}>{tier.description}</p>
+              <div className="p-6 flex flex-col flex-1">
 
-                {/* Price */}
-                <div className="mb-5 pb-5" style={{ borderBottom: '1px solid var(--bg-border)' }}>
-                  <div className="flex items-baseline gap-2">
-                    <span className="text-4xl font-black font-display" style={{ color: tier.accentColor }}>
-                      ${tier.price}
-                    </span>
-                    <div>
-                      <p className="text-sm line-through" style={{ color: 'var(--text-muted)' }}>
-                        ${tier.originalPrice}
-                      </p>
-                      <p className="text-[10px]" style={{ color: 'var(--text-muted)' }}>one-time</p>
-                    </div>
-                  </div>
+                {/* Tier name */}
+                <h3 className="text-lg font-black font-display mb-4 leading-tight"
+                  style={{ color: '#111827', whiteSpace: 'pre-line' }}>
+                  {tier.name}
+                </h3>
+
+                {/* Price block */}
+                <div className="flex items-baseline gap-2 mb-1">
+                  <span className="text-sm font-semibold line-through" style={{ color: '#9CA3AF' }}>
+                    ${tier.originalPrice}
+                  </span>
+                  <span className="text-4xl font-black font-display" style={{ color: '#111827' }}>
+                    ${tier.price}
+                  </span>
                 </div>
+                <div className="h-px mb-4" style={{ background: '#E5E7EB' }} />
 
                 {/* Features */}
-                <ul className="flex flex-col gap-2.5 flex-1 mb-6">
+                <ul className="flex flex-col gap-2 mb-4">
                   {tier.features.map(f => (
-                    <li key={f} className="flex items-start gap-2.5 text-sm" style={{ color: 'var(--text-secondary)' }}>
-                      <CheckCircle2 className="w-4 h-4 mt-0.5 flex-shrink-0" style={{ color: '#10B981' }} />
+                    <li key={f} className="flex items-start gap-2 text-xs leading-snug" style={{ color: '#374151' }}>
+                      <CheckCircle2 className="w-3.5 h-3.5 mt-0.5 flex-shrink-0" style={{ color: '#10B981' }} />
                       {f}
                     </li>
                   ))}
                   {tier.missing.map(f => (
-                    <li key={f} className="flex items-start gap-2.5 text-sm opacity-30" style={{ color: 'var(--text-muted)' }}>
-                      <X className="w-4 h-4 mt-0.5 flex-shrink-0" />
+                    <li key={f} className="flex items-start gap-2 text-xs leading-snug opacity-40" style={{ color: '#6B7280' }}>
+                      <X className="w-3.5 h-3.5 mt-0.5 flex-shrink-0 text-red-400" />
                       <span className="line-through">{f}</span>
                     </li>
                   ))}
                 </ul>
 
+                {/* VIP Bonuses */}
+                {tier.vipBonuses.length > 0 && (
+                  <div className="mb-5 p-3 rounded-xl"
+                    style={{ background: '#FFF7ED', border: '1px solid #FED7AA' }}>
+                    <p className="text-[10px] font-black uppercase tracking-widest mb-2"
+                      style={{ color: '#EA580C' }}>
+                      ★ EXCLUSIVE VIP BONUSES ★
+                    </p>
+                    <ul className="flex flex-col gap-1.5">
+                      {tier.vipBonuses.map(b => (
+                        <li key={b} className="flex items-start gap-1.5 text-[10px] leading-tight"
+                          style={{ color: '#92400E' }}>
+                          <Star className="w-2.5 h-2.5 mt-0.5 flex-shrink-0 fill-current" style={{ color: '#F97316' }} />
+                          {b}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+
+                {/* Only $X callout */}
+                <p className="text-center text-2xl font-black font-display mb-3" style={{ color: '#111827' }}>
+                  Only ${tier.price}
+                </p>
+
+                {/* CTA */}
                 <button
                   onClick={() => onSelect(tier.id)}
-                  className="w-full py-3.5 rounded-2xl font-bold text-sm font-display transition-all duration-200 cursor-pointer hover:opacity-90 hover:scale-[1.02]"
+                  className="w-full py-4 rounded-xl font-black text-base font-display transition-all duration-200 cursor-pointer hover:opacity-90 hover:scale-[1.02] active:scale-[0.98]"
                   style={{
-                    background: `linear-gradient(135deg, ${tier.accentColor}, ${tier.accentColor}CC)`,
+                    background: tier.ctaColor,
                     color: 'white',
-                    boxShadow: `0 0 24px ${tier.accentColor}40`,
+                    boxShadow: `0 4px 20px ${tier.ctaColor}55`,
                   }}
                 >
-                  {tier.cta} →
+                  {tier.cta}
                 </button>
+
+                {/* Guarantee note */}
+                <p className="text-center text-[10px] mt-2" style={{ color: '#9CA3AF' }}>
+                  Risk Free · 30 Days Money Back Guarantee
+                </p>
               </div>
             </motion.div>
           ))}
         </div>
+
       </div>
     </section>
   )
