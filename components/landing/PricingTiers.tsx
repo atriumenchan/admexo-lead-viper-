@@ -85,8 +85,8 @@ const tiers = [
     ],
     cta: 'BUY NOW',
     featured: true,
-    ctaColor: '#F97316',
-    accentColor: '#F97316',
+    ctaColor: '#8B5CF6',
+    accentColor: '#8B5CF6',
   },
   {
     id: 'silver',
@@ -213,16 +213,16 @@ export function PricingTiers({ onSelect }: PricingTiersProps) {
                 {/* VIP Bonuses */}
                 {tier.vipBonuses.length > 0 && (
                   <div className="mb-5 p-3 rounded-xl"
-                    style={{ background: '#FFF7ED', border: '1px solid #FED7AA' }}>
+                    style={{ background: '#F5F3FF', border: '1px solid #DDD6FE' }}>
                     <p className="text-[10px] font-black uppercase tracking-widest mb-2"
-                      style={{ color: '#EA580C' }}>
+                      style={{ color: '#6D28D9' }}>
                       ★ EXCLUSIVE VIP BONUSES ★
                     </p>
                     <ul className="flex flex-col gap-1.5">
                       {tier.vipBonuses.map(b => (
                         <li key={b} className="flex items-start gap-1.5 text-[10px] leading-tight"
-                          style={{ color: '#92400E' }}>
-                          <Star className="w-2.5 h-2.5 mt-0.5 flex-shrink-0 fill-current" style={{ color: '#F97316' }} />
+                          style={{ color: '#5B21B6' }}>
+                          <Star className="w-2.5 h-2.5 mt-0.5 flex-shrink-0 fill-current" style={{ color: '#8B5CF6' }} />
                           {b}
                         </li>
                       ))}

@@ -85,7 +85,7 @@ export default function CheckoutContent() {
         <div className="max-w-5xl mx-auto px-4 py-8 grid grid-cols-1 lg:grid-cols-2 gap-8">
           {/* Left — Order Form */}
           <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.5 }}>
-            <div className="rounded-2xl p-6" style={{ background: 'var(--bg-surface)', border: '2px solid var(--cta-orange)', boxShadow: '0 0 30px rgba(249,115,22,0.1)' }}>
+            <div className="rounded-2xl p-6" style={{ background: 'var(--bg-surface)', border: '2px solid var(--cta-primary)', boxShadow: '0 0 30px var(--cta-primary-glow)' }}>
 
               {leadData.email && (
                 <div className="rounded-xl p-3 mb-5 text-xs" style={{ background: 'rgba(59,130,246,0.08)', border: '1px solid rgba(59,130,246,0.2)', color: 'var(--text-secondary)' }}>
@@ -96,26 +96,26 @@ export default function CheckoutContent() {
               {/* Order Bumps */}
               <div className="mb-5 flex flex-col gap-3">
                 <label className="flex items-start gap-3 p-4 rounded-xl cursor-pointer transition-all duration-200"
-                  style={{ background: bumpFunnelCopy ? 'rgba(249,115,22,0.1)' : 'var(--bg-elevated)', border: bumpFunnelCopy ? '2px solid var(--cta-orange)' : '2px solid var(--bg-border)' }}>
+                  style={{ background: bumpFunnelCopy ? 'rgba(139,92,246,0.1)' : 'var(--bg-elevated)', border: bumpFunnelCopy ? '2px solid var(--cta-primary)' : '2px solid var(--bg-border)' }}>
                   <input type="checkbox" className="mt-0.5 cursor-pointer" checked={bumpFunnelCopy} onChange={e => setBumpFunnelCopy(e.target.checked)} />
                   <div>
-                    <p className="text-sm font-bold" style={{ color: 'var(--cta-orange)' }}>✅ Yes! I Want The AI Funnel Copy Creation Agent!</p>
+                    <p className="text-sm font-bold" style={{ color: 'var(--cta-primary)' }}>✅ Yes! I Want The AI Funnel Copy Creation Agent!</p>
                     <p className="text-xs mt-1 leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
                       Build Your Entire Funnel In Minutes: Skip weeks of staring at blank screens with the AI agent that instantly generates your full funnel copy.
                       Landing pages, micro-offers, order bumps, and high-ticket selling videos based on your niche and offer.
                     </p>
                     <p className="text-xs mt-2">
                       <span style={{ color: 'var(--text-muted)' }}>Special One Time Offer, </span>
-                      <span className="font-bold" style={{ color: 'var(--cta-orange)' }}>Only $12!</span>
+                      <span className="font-bold" style={{ color: 'var(--cta-primary)' }}>Only $12!</span>
                     </p>
                   </div>
                 </label>
 
                 <label className="flex items-start gap-3 p-4 rounded-xl cursor-pointer transition-all duration-200"
-                  style={{ background: bumpAiPrompts ? 'rgba(249,115,22,0.1)' : 'var(--bg-elevated)', border: bumpAiPrompts ? '2px solid var(--cta-orange)' : '2px solid var(--bg-border)' }}>
+                  style={{ background: bumpAiPrompts ? 'rgba(139,92,246,0.1)' : 'var(--bg-elevated)', border: bumpAiPrompts ? '2px solid var(--cta-primary)' : '2px solid var(--bg-border)' }}>
                   <input type="checkbox" className="mt-0.5 cursor-pointer" checked={bumpAiPrompts} onChange={e => setBumpAiPrompts(e.target.checked)} />
                   <div>
-                    <p className="text-sm font-bold" style={{ color: 'var(--cta-orange)' }}>YES! I Want The AI Prompts That Build My Offer For Me</p>
+                    <p className="text-sm font-bold" style={{ color: 'var(--cta-primary)' }}>YES! I Want The AI Prompts That Build My Offer For Me</p>
                     <p className="text-xs mt-1 leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
                       In 24 Hours: Skip months of overthinking and let AI do the heavy lifting for you…
                     </p>
@@ -126,7 +126,7 @@ export default function CheckoutContent() {
                     </ul>
                     <p className="text-xs mt-2">
                       <span className="line-through" style={{ color: 'var(--text-muted)' }}>Normally $117, </span>
-                      <span className="font-bold" style={{ color: 'var(--cta-orange)' }}>today only $17</span>
+                      <span className="font-bold" style={{ color: 'var(--cta-primary)' }}>today only $17</span>
                     </p>
                   </div>
                 </label>
@@ -150,24 +150,18 @@ export default function CheckoutContent() {
                   <div className="flex items-center justify-between px-4 py-3 font-bold text-sm"
                     style={{ background: 'var(--bg-elevated)', borderTop: '1px solid var(--bg-border)' }}>
                     <span style={{ color: 'var(--text-primary)' }}>Order Total</span>
-                    <span style={{ color: 'var(--cta-orange)' }}>${total}.00</span>
+                    <span style={{ color: 'var(--cta-primary)' }}>${total}.00</span>
                   </div>
                 </div>
               </div>
 
-              {/* Pay Buttons */}
+              {/* Pay Button */}
               <div className="flex flex-col gap-3">
                 <button onClick={handleCheckout} disabled={loading}
-                  className="w-full py-4 rounded-xl font-bold text-sm flex items-center justify-center gap-2 transition-all duration-200 cursor-pointer disabled:opacity-60"
-                  style={{ background: '#FFC439', color: '#003087', boxShadow: loading ? 'none' : '0 4px 16px rgba(255,196,57,0.4)' }}>
-                  {loading ? '⏳ Processing…' : '🅿 Pay with PayPal'}
+                  className="btn-primary w-full py-4 rounded-xl font-bold text-sm flex items-center justify-center gap-2 disabled:opacity-60">
+                  {loading ? '⏳ Processing…' : '🔒 Complete Secure Purchase →'}
                 </button>
-                <button onClick={handleCheckout} disabled={loading}
-                  className="w-full py-4 rounded-xl font-bold text-sm flex items-center justify-center gap-2 transition-all duration-200 cursor-pointer disabled:opacity-60"
-                  style={{ background: 'var(--bg-elevated)', color: 'var(--text-primary)', border: '1px solid var(--bg-border)' }}>
-                  {loading ? '⏳ Processing…' : '💳 Debit or Credit Card'}
-                </button>
-                <p className="text-center text-xs" style={{ color: 'var(--text-muted)' }}>Powered by PayPal</p>
+                <p className="text-center text-xs" style={{ color: 'var(--text-muted)' }}>Secured by Stripe · 256-bit SSL</p>
               </div>
 
               <div className="mt-5 flex flex-col items-center gap-3">
@@ -186,7 +180,7 @@ export default function CheckoutContent() {
           {/* Right — Benefits */}
           <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.5, delay: 0.2 }} className="flex flex-col gap-5">
             <div className="rounded-2xl p-6" style={{ background: 'var(--bg-surface)', border: '1px solid var(--bg-border)' }}>
-              <h2 className="text-lg font-bold font-display mb-4" style={{ color: 'var(--cta-orange)' }}>
+              <h2 className="text-lg font-bold font-display mb-4" style={{ color: 'var(--cta-primary)' }}>
                 You can&apos;t afford to miss these…
               </h2>
               <ul className="flex flex-col gap-2.5 mb-6">
@@ -198,7 +192,7 @@ export default function CheckoutContent() {
               </ul>
 
               <div className="mb-5">
-                <p className="text-xs font-bold uppercase tracking-wider mb-3" style={{ color: 'var(--cta-orange)' }}>🎁 FAST ACTION BONUSES:</p>
+                <p className="text-xs font-bold uppercase tracking-wider mb-3" style={{ color: 'var(--cta-primary)' }}>🎁 FAST ACTION BONUSES:</p>
                 {[{num:'#1',text:'100+ High-Converting Lead Scripts',val:'$97'},{num:'#2',text:'AI Prompt Vault + Follow-Up Templates',val:'$197'},{num:'#3',text:'Funnel Swipe Files + Ad Copy Angles',val:'$297'}].map(b => (
                   <div key={b.num} className="flex items-center justify-between text-xs py-1.5" style={{ color: 'var(--text-secondary)', borderBottom: '1px solid var(--bg-border)' }}>
                     <span>BONUS {b.num}: {b.text}</span>
@@ -211,16 +205,16 @@ export default function CheckoutContent() {
                 <p className="text-xs font-bold uppercase tracking-wider mb-3" style={{ color: 'var(--text-secondary)' }}>💎 MEGA BONUSES INCLUDED:</p>
                 {[{num:'1',text:'30 Leads In 30 Days Masterclass',val:'$297'},{num:'2',text:'Meta Ads Targeting Mastery Workshop',val:'$199'},{num:'3',text:'n8n Lead Gen Automation Masterclass',val:'$699'},{num:'4',text:'Canva Ad Creative Vault',val:'$499'},{num:'5',text:'100–150 Appointments on Automation Each Month',val:'Priceless'}].map(b => (
                   <div key={b.num} className="flex items-center gap-3 text-xs py-1.5" style={{ color: 'var(--text-secondary)', borderBottom: '1px solid var(--bg-border)' }}>
-                    <span className="w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold flex-shrink-0" style={{ background: 'var(--cta-orange)', color: 'white' }}>{b.num}</span>
+                    <span className="w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold flex-shrink-0" style={{ background: 'var(--cta-primary)', color: 'white' }}>{b.num}</span>
                     <span className="flex-1">{b.text}</span>
                     <span className="line-through" style={{ color: 'var(--text-muted)' }}>{b.val}</span>
                   </div>
                 ))}
               </div>
 
-              <div className="text-center py-4 rounded-xl mb-5" style={{ background: 'rgba(249,115,22,0.08)', border: '1px dashed rgba(249,115,22,0.4)' }}>
+              <div className="text-center py-4 rounded-xl mb-5" style={{ background: 'rgba(139,92,246,0.08)', border: '1px dashed rgba(139,92,246,0.4)' }}>
                 <p className="text-sm font-bold" style={{ color: 'var(--text-secondary)' }}>
-                  🔥 Total Worth = <span className="text-2xl font-bold font-display" style={{ color: 'var(--cta-orange)' }}>$2,500</span>
+                  🔥 Total Worth = <span className="text-2xl font-bold font-display" style={{ color: 'var(--cta-primary)' }}>$2,500</span>
                 </p>
               </div>
 
@@ -230,7 +224,7 @@ export default function CheckoutContent() {
                   Offer Price: <span className="text-2xl">${tier === 'basic' ? 97 : tier === 'silver' ? 197 : 450}</span>
                 </p>
                 <p className="text-3xl font-bold font-display mt-1" style={{ color: 'var(--status-success)' }}>
-                  Today&apos;s Price: <span style={{ color: 'var(--cta-orange)' }}>${basePrice}</span>
+                  Today&apos;s Price: <span style={{ color: 'var(--cta-primary)' }}>${basePrice}</span>
                 </p>
               </div>
             </div>

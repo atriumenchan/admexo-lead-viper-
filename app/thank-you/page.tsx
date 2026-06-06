@@ -6,7 +6,7 @@ export default function ThankYouPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen flex items-center justify-center bg-white">
+        <div className="min-h-screen flex items-center justify-center" style={{ background: 'var(--bg-base)' }}>
           <Spinner size={32} />
         </div>
       }
