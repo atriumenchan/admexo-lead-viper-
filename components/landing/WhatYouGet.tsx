@@ -54,7 +54,7 @@ const boxes = [
 
 export function WhatYouGet() {
   const ref = useRef(null)
-  const inView = useInView(ref, { once: true, margin: '-80px' })
+  const inView = useInView(ref, { once: true, amount: 0.05 })
 
   return (
     <section ref={ref} className="py-12 md:py-24 px-4 md:px-6 relative overflow-hidden" style={{ background: 'var(--bg-base)' }}>
@@ -74,7 +74,7 @@ export function WhatYouGet() {
               key={box.title}
               initial={{ opacity: 0, y: 24 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ delay: i * 0.1, duration: 0.5 }}
+              transition={{ delay: i * 0.08, duration: 0.4 }}
               className="p-5 md:p-6 rounded-2xl"
               style={{ background: 'var(--bg-card)', border: `1px solid ${box.color}30` }}
             >

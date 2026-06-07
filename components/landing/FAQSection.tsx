@@ -7,7 +7,7 @@ import { Plus, Minus } from 'lucide-react'
 const faqs = [
   { q: 'What exactly is the Admexo Viper Lead Engine?', a: 'The Admexo Viper Lead Engine is a complete done-for-you system of AI agents, templates, scripts, and training that automates your lead generation process. It includes everything from landing page templates to AI-powered outreach tools, so you can generate 21+ qualified leads in 21 days.' },
   { q: 'Do I need any technical skills to use this?', a: "No technical skills required. Everything is plug-and-play. We've built the systems, written the copy, and created the templates — you just need to activate them. Step-by-step video training is included for every module." },
-  { q: "What's the difference between Basic, Silver, and Gold?", a: 'Basic ($3) gives you the core AI lead generation system. Silver ($47) adds the Make.com & N8N automation masterclass, Waalaxy LinkedIn training, and more templates. Gold ($97) adds VIP mastermind access, live monthly strategy calls, and 1-on-1 onboarding.' },
+  { q: 'What do I get for $3?', a: 'For just $3 you get the complete 21 Leads In 21 Days AI Lead Gen System including 4 training modules, done-for-you funnel & landing page templates, AI follow-up scripts + prompt vault, ad copy + lead generation framework, lead tracking dashboard, and 3 fast-action bonuses worth $591. Total value $688 — yours for $3.' },
   { q: 'Is there really a 30-day money-back guarantee?', a: "Yes, absolutely. If you go through the system, implement it, and don't see results in 30 days — email us at support@admexo.com and we'll refund every penny. No questions asked." },
   { q: 'How quickly can I see results?', a: 'Our fastest students book their first qualified calls within 72 hours of plugging in the system. Realistically, most students see significant results within 2–3 weeks of consistent implementation.' },
   { q: 'Does this work for my niche?', a: "Yes. The system is designed specifically for business owners who want consistent, qualified leads without chasing clients. The AI agents are fully customizable to your specific offer and target market." },
@@ -18,7 +18,7 @@ const faqs = [
 export function FAQSection() {
   const [open, setOpen] = useState<number | null>(0)
   const ref = useRef(null)
-  const inView = useInView(ref, { once: true, margin: '-80px' })
+  const inView = useInView(ref, { once: true, amount: 0.05 })
 
   return (
     <section ref={ref} className="py-12 md:py-24 px-4 md:px-6 relative" style={{ background: 'linear-gradient(160deg, rgba(59,130,246,0.06) 0%, rgba(6,182,212,0.05) 100%), var(--bg-base)' }}>
@@ -40,7 +40,7 @@ export function FAQSection() {
               key={faq.q}
               initial={{ opacity: 0, y: 16 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ delay: i * 0.05, duration: 0.4 }}
+              transition={{ delay: i * 0.04, duration: 0.35 }}
               className="rounded-2xl overflow-hidden transition-all duration-200"
               style={{
                 background: 'var(--bg-card)',

@@ -26,7 +26,7 @@ async function capture(url, prefix) {
   await page.close()
 }
 
-await capture('https://aileadbundle.com/optin', 'live')
+await capture('http://localhost:3000/optin', 'ours')
 
 await browser.close()
 console.log('Done — check public/ref-* vs public/ours-*')

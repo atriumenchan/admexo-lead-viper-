@@ -6,7 +6,7 @@ import { useRef } from 'react'
 const outcomes = [
   { value: '24',        label: 'Qualified Leads in 14 days using one funnel' },
   { value: '10',        label: 'Sales Calls Booked in a week — zero manual effort' },
-  { value: '25 MIN',    label: 'Full Funnel Built in 20 minutes flat' },
+  { value: '20 MIN',    label: 'Full Funnel Built in 20 minutes flat' },
   { value: '72%',       label: 'Ad Cost Reduced using AI targeting prompts' },
   { value: '$1,900/mo', label: 'Agency replaced with one smart AI system' },
   { value: '100–150',   label: 'Appointments on automation each month' },
@@ -20,7 +20,7 @@ const bigStats = [
 
 export function SocialProofBar() {
   const ref = useRef(null)
-  const inView = useInView(ref, { once: true, margin: '-60px' })
+  const inView = useInView(ref, { once: true, amount: 0.05 })
 
   return (
     <section ref={ref} className="relative overflow-hidden" style={{ background: 'var(--bg-base)' }}>
@@ -41,9 +41,9 @@ export function SocialProofBar() {
             {outcomes.map((o, i) => (
               <motion.div
                 key={o.value}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 16 }}
                 animate={inView ? { opacity: 1, y: 0 } : {}}
-                transition={{ delay: i * 0.08, duration: 0.45 }}
+                transition={{ delay: i * 0.05, duration: 0.35 }}
                 className="p-4 md:p-5 rounded-2xl"
                 style={{ background: 'var(--bg-card)', border: '1px solid rgba(249,115,22,0.2)' }}
               >
@@ -67,17 +67,17 @@ export function SocialProofBar() {
           >
             This System Has Been Able To…
           </motion.p>
-          <div className="grid grid-cols-3 gap-3 md:gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 md:gap-6">
             {bigStats.map((s, i) => (
               <motion.div
                 key={s.value}
                 initial={{ opacity: 0, y: 20 }}
                 animate={inView ? { opacity: 1, y: 0 } : {}}
-                transition={{ delay: 0.3 + i * 0.1, duration: 0.5 }}
-                className="flex flex-col items-center text-center p-3 md:p-6 rounded-2xl"
+                transition={{ delay: 0.1 + i * 0.07, duration: 0.4 }}
+                className="flex flex-col items-center text-center p-4 md:p-6 rounded-2xl"
                 style={{ background: `radial-gradient(ellipse at top, ${s.glow} 0%, transparent 70%), var(--bg-card)`, border: `1px solid ${s.color}22` }}
               >
-                <span className="text-2xl md:text-5xl font-black font-display mb-1 md:mb-2 block" style={{ color: s.color }}>
+                <span className="text-4xl md:text-5xl font-black font-display mb-1 md:mb-2 block" style={{ color: s.color }}>
                   {s.value}
                 </span>
                 <span className="text-[10px] md:text-sm" style={{ color: 'var(--text-secondary)' }}>{s.label}</span>

@@ -10,7 +10,7 @@ interface CTASectionProps {
 
 export function CTASection({ onCTAClick }: CTASectionProps) {
   const ref = useRef(null)
-  const inView = useInView(ref, { once: true, margin: '-80px' })
+  const inView = useInView(ref, { once: true, amount: 0.05 })
 
   return (
     <>

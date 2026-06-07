@@ -130,7 +130,7 @@ const tiers = [
 
 export function PricingTiers({ onSelect }: PricingTiersProps) {
   const ref = useRef(null)
-  const inView = useInView(ref, { once: true, margin: '-80px' })
+  const inView = useInView(ref, { once: true, amount: 0.05 })
 
   return (
     <section id="pricing" ref={ref} className="py-12 md:py-24 px-3 md:px-4" style={{ background: 'var(--bg-base)' }}>

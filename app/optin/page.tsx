@@ -49,7 +49,7 @@ export default function OptinPage() {
 
 function CheckAllBoxes({ onCTAClick }: { onCTAClick: (tier?: string) => void }) {
   const ref = useRef(null)
-  const inView = useInView(ref, { once: true, margin: '-60px' })
+  const inView = useInView(ref, { once: true, amount: 0.05 })
 
   const pains = [
     'Struggling to attract consistent, qualified leads?',
@@ -111,7 +111,7 @@ function CheckAllBoxes({ onCTAClick }: { onCTAClick: (tier?: string) => void }) 
 
 function FeatureModules({ onCTAClick }: { onCTAClick: (tier?: string) => void }) {
   const ref = useRef(null)
-  const inView = useInView(ref, { once: true, margin: '-60px' })
+  const inView = useInView(ref, { once: true, amount: 0.05 })
   const modules = [
     { icon: <BookOpen className="w-6 h-6" />, label: '21 Leads In 21 Days Masterclass' },
     { icon: <Target className="w-6 h-6" />,   label: 'Meta Ads Targeting Mastery Workshop' },
@@ -168,7 +168,7 @@ function FeatureModules({ onCTAClick }: { onCTAClick: (tier?: string) => void })
 
 function ConversionPanel({ onCTAClick }: { onCTAClick: (tier?: string) => void }) {
   const ref = useRef(null)
-  const inView = useInView(ref, { once: true, margin: '-60px' })
+  const inView = useInView(ref, { once: true, amount: 0.05 })
   const checklist = [
     '4 Training Modules + Quick Setup Videos',
     'The Complete “21 Leads In 21 Days” Blueprint',
@@ -242,7 +242,7 @@ function ConversionPanel({ onCTAClick }: { onCTAClick: (tier?: string) => void }
 
 function WhatIsSection() {
   const ref = useRef(null)
-  const inView = useInView(ref, { once: true, margin: '-60px' })
+  const inView = useInView(ref, { once: true, amount: 0.05 })
   const features = [
     { icon: <Target className="w-5 h-5" />,    text: 'Identify your ideal audience & craft a winning offer' },
     { icon: <Zap className="w-5 h-5" />,       text: 'AI builds your funnel, ads & copy in minutes' },
