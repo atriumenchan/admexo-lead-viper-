@@ -14,7 +14,7 @@ export function SocialProofBar() {
   const inView = useInView(ref, { once: true, margin: '-60px' })
 
   return (
-    <section ref={ref} className="relative py-8 md:py-14 px-4 md:px-6 overflow-hidden" style={{ background: 'var(--bg-surface)' }}>
+    <section ref={ref} className="relative py-8 md:py-14 px-4 md:px-6 overflow-hidden" style={{ background: 'linear-gradient(135deg, rgba(6,182,212,0.06) 0%, rgba(139,92,246,0.04) 100%), var(--bg-surface)' }}>
       {/* Top / bottom border lines */}
       <div className="section-divider absolute top-0 left-0 right-0" />
       <div className="section-divider absolute bottom-0 left-0 right-0" />
@@ -58,7 +58,7 @@ export function SocialProofBar() {
           className="text-center text-xs mt-4 md:mt-8"
           style={{ color: 'var(--text-muted)' }}
         >
-          This System Has Been Proven To Work For Coaches, Agencies, Freelancers & Business Owners
+          This System Has Been Proven To Work For Business Owners
         </motion.p>
       </div>
     </section>

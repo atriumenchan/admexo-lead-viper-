@@ -59,7 +59,7 @@ function CheckAllBoxes({ onCTAClick }: { onCTAClick: (tier?: string) => void }) 
   ]
 
   return (
-    <section ref={ref} className="py-12 md:py-24 px-4 md:px-6 relative" style={{ background: 'var(--bg-surface)' }}>
+    <section ref={ref} className="py-12 md:py-24 px-4 md:px-6 relative" style={{ background: 'linear-gradient(135deg, rgba(139,92,246,0.07) 0%, rgba(59,130,246,0.04) 100%), var(--bg-surface)' }}>
       <div className="section-divider absolute top-0 left-0 right-0" />
       <div className="max-w-3xl mx-auto">
         <motion.div initial={{ opacity: 0, y: 24 }} animate={inView ? { opacity: 1, y: 0 } : {}}
@@ -112,7 +112,7 @@ function BonusesSection() {
   ]
 
   return (
-    <section ref={ref} className="py-12 md:py-24 px-4 md:px-6 relative" style={{ background: 'var(--bg-base)' }}>
+    <section ref={ref} className="py-12 md:py-24 px-4 md:px-6 relative" style={{ background: 'linear-gradient(160deg, rgba(139,92,246,0.08) 0%, rgba(59,130,246,0.05) 100%), var(--bg-base)' }}>
       <div className="section-divider absolute top-0 left-0 right-0" />
       <div className="max-w-4xl mx-auto">
         <motion.div initial={{ opacity: 0, y: 24 }} animate={inView ? { opacity: 1, y: 0 } : {}} className="text-center mb-8 md:mb-14">
@@ -162,7 +162,7 @@ function BonusesSection() {
 
 function FinalCTA({ onCTAClick }: { onCTAClick: (tier?: string) => void }) {
   return (
-    <section className="py-10 md:py-20 px-4 md:px-6 relative overflow-hidden" style={{ background: 'var(--bg-surface)' }}>
+    <section className="py-10 md:py-20 px-4 md:px-6 relative overflow-hidden" style={{ background: 'linear-gradient(135deg, rgba(139,92,246,0.09) 0%, rgba(6,182,212,0.05) 100%), var(--bg-base)' }}>
       <div className="section-divider absolute top-0 left-0 right-0" />
       <div className="absolute inset-0 pointer-events-none"
         style={{ background: 'radial-gradient(ellipse at center, rgba(139,92,246,0.06) 0%, transparent 70%)' }} />

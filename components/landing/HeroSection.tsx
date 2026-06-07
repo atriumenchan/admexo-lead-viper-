@@ -1,6 +1,5 @@
 'use client'
 
-import Image from 'next/image'
 import { motion } from 'framer-motion'
 import { Sparkles, CheckCircle2 } from 'lucide-react'
 
@@ -111,48 +110,6 @@ export function HeroSection({ onCTAClick }: HeroSectionProps) {
           <p className="text-sm" style={{ color: 'var(--text-secondary)' }}>
             <span className="font-semibold" style={{ color: 'var(--text-primary)' }}>600+ business owners</span> already joined
           </p>
-        </motion.div>
-
-        {/* Divider */}
-        <div className="w-full section-divider" />
-
-        {/* Product showcase — real product image */}
-        <motion.div
-          initial={{ opacity: 0, y: 32 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.55, ease: 'easeOut' }}
-          className="w-full max-w-3xl relative"
-        >
-          {/* Glow behind image */}
-          <div className="absolute -inset-6 rounded-3xl pointer-events-none"
-            style={{ background: 'radial-gradient(ellipse, rgba(139,92,246,0.15) 0%, transparent 70%)', filter: 'blur(32px)' }} />
-
-          <Image
-            src="/product-bundle.png"
-            alt="Admexo Viper Lead Engine — Complete AI Agent Bundle"
-            width={960}
-            height={540}
-            priority
-            className="relative w-full h-auto rounded-2xl"
-            style={{ boxShadow: '0 24px 80px rgba(0,0,0,0.5), 0 0 0 1px rgba(139,92,246,0.12)' }}
-          />
-
-          {/* Floating tags */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }}
-            transition={{ delay: 1, duration: 0.4 }}
-            className="absolute -top-3 right-6 px-3 py-1.5 rounded-lg text-xs font-bold hidden sm:block"
-            style={{ background: 'var(--bg-elevated)', border: '1px solid rgba(16,185,129,0.4)', color: '#10B981' }}>
-            🛡️ 30-Day Guarantee
-          </motion.div>
-          <motion.div
-            initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }}
-            transition={{ delay: 1.1, duration: 0.4 }}
-            className="absolute -bottom-3 left-6 px-3 py-1.5 rounded-lg text-xs font-bold hidden sm:flex items-center gap-1.5"
-            style={{ background: 'var(--bg-elevated)', border: '1px solid rgba(59,130,246,0.35)', color: '#60A5FA' }}>
-            <span className="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse" />
-            Instant access on purchase
-          </motion.div>
         </motion.div>
 
       </div>

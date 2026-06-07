@@ -5,12 +5,12 @@ import { useRef } from 'react'
 import { Star } from 'lucide-react'
 
 const testimonials = [
-  { name: 'Marcus T.',  role: 'Marketing Agency Owner',     text: 'I used the Admexo Viper Lead Engine and booked 12 discovery calls in my first 2 weeks. The done-for-you templates saved me literally 40+ hours of work.',                                              result: '12 calls in 14 days',        stars: 5, color: '#8B5CF6' },
-  { name: 'Priya S.',   role: 'Business Coach',             text: 'The AI agents inside this bundle are insane. I plugged in the 21 Leads In 21 Days system and had my calendar full within 3 weeks.',                                                              result: '$8,400 closed in 30 days',   stars: 5, color: '#3B82F6' },
-  { name: 'James K.',   role: 'Freelance Consultant',       text: 'As a solo consultant, this system is a game changer. The Make.com automation alone is worth 100x the price.',                                                                                    result: '3x lead volume increase',    stars: 5, color: '#06B6D4' },
-  { name: 'Aisha O.',   role: 'E-commerce Brand Owner',     text: 'I was skeptical at $3 but the value inside is absolutely insane. Got my first $1K client within the first week using the outreach scripts.',                                                     result: 'First $1K client in 1 week', stars: 5, color: '#10B981' },
-  { name: 'Daniel R.',  role: 'LinkedIn Growth Strategist', text: 'The Waalaxy LinkedIn activation module alone generated 47 qualified leads in 3 weeks. Combined with the AI agents — this is a business machine.',                                               result: '47 leads in 21 days',        stars: 5, color: '#F59E0B' },
-  { name: 'Sarah M.',   role: 'Course Creator',             text: 'From zero to $17K in 60 days using the sales machine system. The AI funnel copy agent writes better copy than I ever could. Total game-changer.',                                               result: '$17K in 60 days',            stars: 5, color: '#EC4899' },
+  { name: 'Marcus T.',  role: 'Business Owner',     text: 'I used the Admexo Viper Lead Engine and booked 12 discovery calls in my first 2 weeks. The done-for-you templates saved me literally 40+ hours of work.',                                              result: '12 calls in 14 days',        stars: 5, color: '#8B5CF6' },
+  { name: 'Priya S.',   role: 'Business Owner',             text: 'The AI agents inside this bundle are insane. I plugged in the 21 Leads In 21 Days system and had my calendar full within 3 weeks.',                                                              result: '$8,400 closed in 30 days',   stars: 5, color: '#3B82F6' },
+  { name: 'James K.',   role: 'Business Owner',       text: 'As a solo consultant, this system is a game changer. The Make.com automation alone is worth 100x the price.',                                                                                    result: '3x lead volume increase',    stars: 5, color: '#06B6D4' },
+  { name: 'Aisha O.',   role: 'Business Owner',     text: 'I was skeptical at $3 but the value inside is absolutely insane. Got my first $1K client within the first week using the outreach scripts.',                                                     result: 'First $1K client in 1 week', stars: 5, color: '#10B981' },
+  { name: 'Daniel R.',  role: 'Business Owner', text: 'The Waalaxy LinkedIn activation module alone generated 47 qualified leads in 3 weeks. Combined with the AI agents — this is a business machine.',                                               result: '47 leads in 21 days',        stars: 5, color: '#F59E0B' },
+  { name: 'Sarah M.',   role: 'Business Owner',             text: 'From zero to $17K in 60 days using the sales machine system. The AI funnel copy agent writes better copy than I ever could. Total game-changer.',                                               result: '$17K in 60 days',            stars: 5, color: '#EC4899' },
 ]
 
 export function Testimonials() {
@@ -18,7 +18,7 @@ export function Testimonials() {
   const inView = useInView(ref, { once: true, margin: '-80px' })
 
   return (
-    <section ref={ref} className="py-12 md:py-24 px-4 md:px-6 relative overflow-hidden" style={{ background: 'var(--bg-surface)' }}>
+    <section ref={ref} className="py-12 md:py-24 px-4 md:px-6 relative overflow-hidden" style={{ background: 'linear-gradient(160deg, rgba(6,182,212,0.06) 0%, rgba(139,92,246,0.06) 50%, rgba(59,130,246,0.04) 100%), var(--bg-surface)' }}>
       <div className="section-divider absolute top-0 left-0 right-0" />
       <div className="max-w-6xl mx-auto">
         <motion.div initial={{ opacity: 0, y: 24 }} animate={inView ? { opacity: 1, y: 0 } : {}} className="text-center mb-8 md:mb-14">

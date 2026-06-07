@@ -10,7 +10,7 @@ const faqs = [
   { q: "What's the difference between Basic, Silver, and Gold?", a: 'Basic ($3) gives you the core AI lead generation system. Silver ($47) adds the Make.com & N8N automation masterclass, Waalaxy LinkedIn training, and more templates. Gold ($97) adds VIP mastermind access, live monthly strategy calls, and 1-on-1 onboarding.' },
   { q: 'Is there really a 30-day money-back guarantee?', a: "Yes, absolutely. If you go through the system, implement it, and don't see results in 30 days — email us at support@admexo.com and we'll refund every penny. No questions asked." },
   { q: 'How quickly can I see results?', a: 'Our fastest students book their first qualified calls within 72 hours of plugging in the system. Realistically, most students see significant results within 2–3 weeks of consistent implementation.' },
-  { q: 'Does this work for my niche?', a: "The system is designed to work across virtually any B2B niche — coaches, consultants, agencies, freelancers, SaaS, and more. The AI agents are customizable to your specific offer and target market." },
+  { q: 'Does this work for my niche?', a: "Yes. The system is designed specifically for business owners who want consistent, qualified leads without chasing clients. The AI agents are fully customizable to your specific offer and target market." },
   { q: 'What happens after I purchase?', a: "You'll get immediate access to the member dashboard where all your content, tools, and templates live. You'll also receive a welcome email with your login details and a quick-start guide." },
   { q: 'Is the $3 price permanent?', a: "No. The $3 introductory price will increase — the countdown timer shows exactly when. Once it expires, the price goes back to the full rate. This is a real, time-limited offer." },
 ]
@@ -21,7 +21,7 @@ export function FAQSection() {
   const inView = useInView(ref, { once: true, margin: '-80px' })
 
   return (
-    <section ref={ref} className="py-12 md:py-24 px-4 md:px-6 relative" style={{ background: 'var(--bg-base)' }}>
+    <section ref={ref} className="py-12 md:py-24 px-4 md:px-6 relative" style={{ background: 'linear-gradient(160deg, rgba(59,130,246,0.06) 0%, rgba(6,182,212,0.05) 100%), var(--bg-base)' }}>
       <div className="section-divider absolute top-0 left-0 right-0" />
       <div className="max-w-3xl mx-auto">
         <motion.div initial={{ opacity: 0, y: 24 }} animate={inView ? { opacity: 1, y: 0 } : {}}
