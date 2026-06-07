@@ -133,8 +133,8 @@ function FeatureModules({ onCTAClick }: { onCTAClick: (tier?: string) => void })
           {modules.map((m, i) => (
             <motion.div key={m.label} initial={{ opacity: 0, y: 12 }} animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ delay: i * 0.07 }}
-              className={`flex flex-col items-center gap-2 p-3 rounded-xl text-center${i === modules.length - 1 && modules.length % 2 !== 0 ? ' col-span-2 md:col-span-1 md:col-start-2' : ''}`}
-              style={{ border: '1px solid var(--bg-border)' }}>
+              className={`flex flex-col items-center justify-center gap-2 p-3 rounded-xl text-center${i === modules.length - 1 && modules.length % 2 !== 0 ? ' col-span-2 md:col-span-1 md:col-start-2' : ''}`}
+              style={{ border: '1px solid var(--bg-border)', minHeight: '5rem', maxHeight: '7rem' }}>
               <span style={{ color: '#F97316' }}>{m.icon}</span>
               <span className="text-xs font-medium" style={{ color: 'var(--text-secondary)' }}>{m.label}</span>
             </motion.div>

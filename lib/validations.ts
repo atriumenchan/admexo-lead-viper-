@@ -2,11 +2,11 @@ import { z } from 'zod'
 
 export const leadSchema = z.object({
   first_name: z.string().min(1, 'First name is required').max(50),
-  last_name: z.string().min(1, 'Last name is required').max(50),
+  last_name: z.string().max(50).optional(),
   email: z.string().email('Please enter a valid email address'),
   mobile: z.string().min(7, 'Please enter a valid phone number'),
   country_code: z.string().optional(),
-  profession: z.enum(['Student', 'Freelancer', 'Business Owner', 'Marketing Agency', 'Coach/Consultant', 'Other']),
+  profession: z.string().optional(),
   utm_source: z.string().optional(),
   utm_medium: z.string().optional(),
   utm_campaign: z.string().optional(),
