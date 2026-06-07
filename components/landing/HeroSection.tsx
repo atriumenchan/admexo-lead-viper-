@@ -2,7 +2,7 @@
 
 import Image from 'next/image'
 import { motion } from 'framer-motion'
-import { Sparkles, CheckCircle2 } from 'lucide-react'
+import { Sparkles } from 'lucide-react'
 
 interface HeroSectionProps {
   onCTAClick: (tier?: string) => void
@@ -72,45 +72,6 @@ export function HeroSection({ onCTAClick }: HeroSectionProps) {
         >
           This AI Agent Builds Proven Funnels, Writes Ads &amp; Automates Follow-Up In Just 10 Minutes So You Can Go From 0 Leads → 21 Qualified Conversations → Booked Calls → New Clients In 21 Days — Without Cold Outreach, Webinars, Referrals, Or Any Tech Skills Needed.
         </motion.p>
-
-        {/* Trust badges row */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.5, delay: 0.4 }}
-          className="flex flex-wrap items-center justify-center gap-3 md:gap-5"
-        >
-          {[
-            '30-Day Money-Back Guarantee',
-            'Lifetime Access',
-            'Instant Download',
-          ].map(item => (
-            <div key={item} className="flex items-center gap-1.5 text-sm" style={{ color: 'var(--text-secondary)' }}>
-              <CheckCircle2 className="w-4 h-4 flex-shrink-0" style={{ color: 'var(--status-success)' }} />
-              {item}
-            </div>
-          ))}
-        </motion.div>
-
-        {/* Social proof row */}
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.5 }}
-          className="flex items-center gap-3"
-        >
-          <div className="flex -space-x-2">
-            {['#8B5CF6','#3B82F6','#06B6D4','#10B981','#F59E0B'].map((c, i) => (
-              <div key={i} className="w-8 h-8 rounded-full border-2 flex items-center justify-center text-xs font-bold text-white"
-                style={{ background: c, borderColor: 'var(--bg-base)' }}>
-                {['M','S','J','A','K'][i]}
-              </div>
-            ))}
-          </div>
-          <p className="text-sm" style={{ color: 'var(--text-secondary)' }}>
-            <span className="font-semibold" style={{ color: 'var(--text-primary)' }}>600+ business owners</span> already joined
-          </p>
-        </motion.div>
 
         {/* Product showcase image */}
         <motion.div
