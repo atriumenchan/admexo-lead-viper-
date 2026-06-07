@@ -49,13 +49,13 @@ function CheckAllBoxes({ onCTAClick }: { onCTAClick: (tier?: string) => void }) 
   const ref = useRef(null)
   const inView = useInView(ref, { once: true, margin: '-60px' })
 
-  const checks = [
-    'You want consistent $5K–$15K clients every single month',
-    "You're tired of inconsistent leads and feast-or-famine cycles",
-    'You want a proven, battle-tested system — not just another course',
-    "You're ready to leverage AI to 10x your output without 10x'ing your effort",
-    'You want to build a real, scalable business — not just a side hustle',
-    'You want done-for-you templates so you can launch in days, not months',
+  const pains = [
+    'Struggling to attract consistent, qualified leads?',
+    'Tired of paying agencies that don’t deliver?',
+    'Want proven funnels, copy, and targeting ready to use?',
+    "Don't have time or want to manage complex systems?",
+    '"Quick fixes" that never worked long-term?',
+    'Ready to automate your client generation process?',
   ]
 
   return (
@@ -65,36 +65,42 @@ function CheckAllBoxes({ onCTAClick }: { onCTAClick: (tier?: string) => void }) 
         <motion.div initial={{ opacity: 0, y: 24 }} animate={inView ? { opacity: 1, y: 0 } : {}}
           className="text-center mb-8 md:mb-12">
           <h2 className="text-2xl md:text-3xl font-black font-display" style={{ color: 'var(--text-primary)' }}>
-            Check All That <span className="gradient-text-violet">Apply To You</span>:
+            Check All Boxes Where Your Answer Is{' '}
+            <span style={{ background: 'linear-gradient(135deg, #34D399, #06B6D4)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>YES!</span>
           </h2>
         </motion.div>
 
-        <div className="flex flex-col gap-3 mb-8 md:mb-12">
-          {checks.map((item, i) => (
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-8 md:mb-10">
+          {pains.map((item, i) => (
             <motion.div key={i}
-              initial={{ opacity: 0, x: -20 }}
-              animate={inView ? { opacity: 1, x: 0 } : {}}
-              transition={{ delay: i * 0.08, duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-              className="flex items-center gap-4 p-4 rounded-2xl"
+              initial={{ opacity: 0, y: 16 }}
+              animate={inView ? { opacity: 1, y: 0 } : {}}
+              transition={{ delay: i * 0.07, duration: 0.4 }}
+              className="flex items-start gap-3 p-4 rounded-xl"
               style={{ background: 'var(--bg-elevated)', border: '1px solid var(--bg-border)' }}>
-              <div className="w-6 h-6 rounded-full flex items-center justify-center flex-shrink-0"
-                style={{ background: 'rgba(139,92,246,0.15)', border: '1px solid rgba(139,92,246,0.3)' }}>
-                <CheckCircle2 className="w-4 h-4" style={{ color: 'var(--cta-primary)' }} />
-              </div>
-              <p className="text-sm font-medium" style={{ color: 'var(--text-primary)' }}>{item}</p>
+              <span className="w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5 text-xs font-bold"
+                style={{ background: 'rgba(239,68,68,0.15)', color: '#EF4444', border: '1px solid rgba(239,68,68,0.3)' }}>✗</span>
+              <p className="text-sm" style={{ color: 'var(--text-secondary)' }}>{item}</p>
             </motion.div>
           ))}
         </div>
 
         <motion.div initial={{ opacity: 0, y: 20 }} animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ delay: 0.6 }} className="text-center">
-          <p className="text-base font-semibold mb-6" style={{ color: 'var(--text-secondary)' }}>
-            If you checked even ONE of those boxes — this system was built for you.
+          transition={{ delay: 0.5 }}
+          className="p-6 rounded-2xl text-center"
+          style={{ background: 'rgba(139,92,246,0.08)', border: '1px solid rgba(139,92,246,0.3)' }}>
+          <p className="text-base font-bold mb-1" style={{ color: 'var(--text-primary)' }}>
+            If You Checked ANY Of These Boxes, You&apos;re Invited To Access The{' '}
+            <span className="gradient-text-violet">21 LEADS IN 21 DAYS GPT SYSTEM</span>
+          </p>
+          <p className="text-xs mb-5" style={{ color: 'var(--text-muted)' }}>
+            Once the timer hits zero, this offer resets — don’t miss out!
           </p>
           <button onClick={() => onCTAClick('basic')}
-            className="btn-primary px-10 py-4 rounded-2xl text-base font-bold font-display inline-flex items-center gap-2">
-            Yes! I Want Access Now →
+            className="btn-green px-10 py-4 rounded-2xl text-base font-black font-display">
+            Get Instant Access Now →
           </button>
+          <p className="text-xs mt-2" style={{ color: 'var(--text-muted)' }}>For Just $3 Only! (30 Days 100% Money Back Guarantee)</p>
         </motion.div>
       </div>
     </section>

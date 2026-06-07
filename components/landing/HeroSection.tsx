@@ -1,5 +1,6 @@
 'use client'
 
+import Image from 'next/image'
 import { motion } from 'framer-motion'
 import { Sparkles, CheckCircle2 } from 'lucide-react'
 
@@ -30,8 +31,8 @@ export function HeroSection({ onCTAClick }: HeroSectionProps) {
               border: '1px solid rgba(139,92,246,0.30)',
             }}>
             <Sparkles className="w-3.5 h-3.5 flex-shrink-0" style={{ color: 'var(--cta-primary)' }} />
-            <span className="text-xs font-bold uppercase tracking-widest" style={{ color: '#A78BFA' }}>
-              Limited Launch — Price Increases Soon
+            <span className="text-xs font-bold" style={{ color: '#A78BFA' }}>
+              Attention Business Owners Who&apos;re Tired Of Unqualified, Time-Wasting Leads…
             </span>
           </div>
         </motion.div>
@@ -69,8 +70,7 @@ export function HeroSection({ onCTAClick }: HeroSectionProps) {
           className="text-base leading-relaxed max-w-2xl"
           style={{ color: 'var(--text-secondary)' }}
         >
-          The complete done-for-you AI agent bundle that generates qualified leads,
-          writes your funnel copy, and books appointments — on autopilot, starting today.
+          This AI Agent Builds Proven Funnels, Writes Ads &amp; Automates Follow-Up In Just 10 Minutes So You Can Go From 0 Leads → 21 Qualified Conversations → Booked Calls → New Clients In 21 Days — Without Cold Outreach, Webinars, Referrals, Or Any Tech Skills Needed.
         </motion.p>
 
         {/* Trust badges row */}
@@ -110,6 +110,42 @@ export function HeroSection({ onCTAClick }: HeroSectionProps) {
           <p className="text-sm" style={{ color: 'var(--text-secondary)' }}>
             <span className="font-semibold" style={{ color: 'var(--text-primary)' }}>600+ business owners</span> already joined
           </p>
+        </motion.div>
+
+        {/* Product showcase image */}
+        <motion.div
+          initial={{ opacity: 0, y: 32 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, delay: 0.55, ease: 'easeOut' }}
+          className="w-full max-w-3xl relative mt-2"
+        >
+          <div className="absolute -inset-6 rounded-3xl pointer-events-none"
+            style={{ background: 'radial-gradient(ellipse, rgba(139,92,246,0.15) 0%, transparent 70%)', filter: 'blur(32px)' }} />
+          <Image
+            src="/product-bundle.png"
+            alt="Admexo Viper Lead Engine — Complete AI Agent Bundle"
+            width={960}
+            height={540}
+            priority
+            className="relative w-full h-auto rounded-2xl"
+            style={{ boxShadow: '0 24px 80px rgba(0,0,0,0.5), 0 0 0 1px rgba(139,92,246,0.12)' }}
+          />
+        </motion.div>
+
+        {/* CTA below image */}
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.7 }}
+          className="flex flex-col items-center gap-2"
+        >
+          <button
+            onClick={() => onCTAClick('basic')}
+            className="btn-green px-10 py-4 rounded-2xl text-base font-black font-display"
+          >
+            Get Instant Access Now →
+          </button>
+          <p className="text-xs" style={{ color: 'var(--text-muted)' }}>For Just $3 Only! (30 Days 100% Money Back Guarantee)</p>
         </motion.div>
 
       </div>
