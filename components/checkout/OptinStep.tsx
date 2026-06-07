@@ -71,9 +71,9 @@ export function OptinModal({ isOpen, onClose, tier = 'basic' }: OptinModalProps)
             transition={{ type: 'spring', damping: 28, stiffness: 340 }}
             className="relative w-full max-w-sm rounded-3xl overflow-hidden"
             style={{
-              background: 'var(--bg-overlay)',
-              border: '1px solid rgba(139,92,246,0.35)',
-              boxShadow: '0 0 60px rgba(139,92,246,0.18), 0 24px 60px rgba(0,0,0,0.6)',
+              background: '#ffffff',
+              border: '1px solid #e5e7eb',
+              boxShadow: '0 8px 40px rgba(0,0,0,0.18), 0 2px 12px rgba(0,0,0,0.08)',
             }}
           >
             {/* Top gradient bar */}
@@ -82,35 +82,43 @@ export function OptinModal({ isOpen, onClose, tier = 'basic' }: OptinModalProps)
             {/* Header */}
             <div className="px-5 pt-5 pb-0 flex items-start justify-between">
               <div>
-                <h2 className="text-lg font-black font-display flex items-center gap-2" style={{ color: 'var(--text-primary)' }}>
+                <h2 className="text-lg font-black font-display flex items-center gap-2" style={{ color: '#111827' }}>
                   🔓 Get Instant Access
                 </h2>
-                <p className="text-sm mt-1" style={{ color: 'var(--text-secondary)' }}>
+                <p className="text-sm mt-1" style={{ color: '#6b7280' }}>
                   Enter your details below to proceed to checkout
                 </p>
               </div>
               <button onClick={onClose}
-                className="w-7 h-7 rounded-lg flex items-center justify-center cursor-pointer transition-colors hover:bg-white/10 flex-shrink-0"
-                style={{ color: 'var(--text-muted)', background: 'none', border: 'none' }}
+                className="w-7 h-7 rounded-lg flex items-center justify-center cursor-pointer transition-colors hover:bg-gray-100 flex-shrink-0"
+                style={{ color: '#9ca3af', background: 'none', border: 'none' }}
                 aria-label="Close">
                 <X size={14} />
               </button>
             </div>
 
-            {/* Form */}
-            <form onSubmit={handleSubmit(onSubmit)} className="px-5 py-4 flex flex-col gap-3">
+            {/* Form — CSS vars overridden for white background context */}
+            <form onSubmit={handleSubmit(onSubmit)} className="px-5 py-4 flex flex-col gap-3"
+              style={{
+                '--bg-elevated': '#f9fafb',
+                '--bg-border': '#d1d5db',
+                '--text-primary': '#111827',
+                '--text-muted': '#9ca3af',
+                '--accent-blue': '#3b82f6',
+                '--status-error': '#ef4444',
+              } as React.CSSProperties}>
               <Input placeholder="Your First Name" error={errors.first_name?.message as string} {...register('first_name')} />
 
               <Input type="email" placeholder="Your Email" error={errors.email?.message as string} {...register('email')} />
 
               <div className="flex flex-col gap-1">
                 <div className="flex items-center rounded-xl overflow-hidden border transition-all duration-200"
-                  style={{ background: 'var(--bg-elevated)', borderColor: errors.mobile ? 'var(--status-error)' : 'var(--bg-border)' }}>
+                  style={{ background: '#f9fafb', borderColor: errors.mobile ? '#ef4444' : '#d1d5db' }}>
                   <Controller name="mobile" control={control}
                     render={({ field }) => (
                       <PhoneInput international defaultCountry="US" value={field.value as string}
                         onChange={field.onChange} className="w-full px-3 py-3"
-                        style={{ background: 'transparent', color: 'var(--text-primary)' }} />
+                        style={{ background: 'transparent', color: '#111827' }} />
                     )} />
                 </div>
                 {errors.mobile && <p className="text-xs" style={{ color: 'var(--status-error)' }}>{errors.mobile.message as string}</p>}
@@ -120,7 +128,7 @@ export function OptinModal({ isOpen, onClose, tier = 'basic' }: OptinModalProps)
                 {loading ? 'Processing…' : 'Continue to Checkout →'}
               </Button>
 
-              <p className="text-center text-xs" style={{ color: 'var(--text-muted)' }}>
+              <p className="text-center text-xs" style={{ color: '#9ca3af' }}>
                 🔒 Your information is 100% secure and will never be shared.
               </p>
             </form>
