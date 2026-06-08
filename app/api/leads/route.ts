@@ -43,7 +43,8 @@ export async function POST(request: NextRequest) {
 
     return NextResponse.json({ success: true, lead_id: data.id })
   } catch (err) {
-    console.error('API error:', err)
-    return NextResponse.json({ error: 'Internal server error' }, { status: 500 })
+    const msg = err instanceof Error ? err.message : String(err)
+    console.error('API error:', msg)
+    return NextResponse.json({ error: 'Internal server error', detail: msg }, { status: 500 })
   }
 }
