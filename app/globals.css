@@ -1,58 +1,47 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800;1,9..40,400&family=Inter:wght@300;400;500;600;700&display=swap');
 @import "tailwindcss";
+/* VIPER CLONE — White + Navy theme */
 
 /* ============================================================
-   BRAND COLOR SYSTEM — Admexo Viper Lead Engine
-   Primary palette: Deep Navy + Electric Blue + Cyan + Violet CTA
+   BRAND COLOR SYSTEM — Viper Clone
+   Primary palette: White + Navy Blue + Green CTA
    ============================================================ */
 :root {
   /* ── BACKGROUNDS ── */
-  --bg-base:       #060912;
-  --bg-surface:    #0D1117;
-  --bg-elevated:   #141C2B;
-  --bg-overlay:    #1A2438;
-  --bg-border:     #1E2D45;
-  --bg-card:       #0F1623;
+  --bg-base:       #ffffff;
+  --bg-surface:    #f8fafc;
+  --bg-elevated:   #f1f5f9;
+  --bg-overlay:    #ffffff;
+  --bg-border:     #e2e8f0;
+  --bg-card:       #ffffff;
+  --bg-dark:       #0f172a;
+  --bg-dark-card:  #1e293b;
 
-  /* ── ELECTRIC BLUE / CYAN (primary accents) ── */
-  --accent-blue:        #3B82F6;
-  --accent-blue-bright: #60A5FA;
-  --accent-cyan:        #06B6D4;
-  --accent-cyan-dim:    rgba(6, 182, 212, 0.12);
-  --accent-blue-glow:   rgba(59, 130, 246, 0.20);
+  /* ── NAVY (primary brand accent — replaces orange) ── */
+  --accent-navy:        #1e40af;
+  --accent-navy-hover:  #1d4ed8;
+  --accent-navy-light:  rgba(30, 64, 175, 0.10);
+  --accent-on-dark:     #60a5fa;
 
-  /* ── VIOLET CTA (replaces orange — pairs perfectly with navy+blue+cyan) ── */
-  --cta-primary:        #8B5CF6;
-  --cta-primary-hover:  #7C3AED;
-  --cta-primary-glow:   rgba(139, 92, 246, 0.35);
-  --cta-primary-dim:    rgba(139, 92, 246, 0.12);
-
-  /* ── GREEN (secondary CTA, success states) ── */
-  --cta-green:          #10B981;
-  --cta-green-hover:    #059669;
-  --cta-green-glow:     rgba(16, 185, 129, 0.25);
+  /* ── GREEN CTA ── */
+  --cta-green:          #16a34a;
+  --cta-green-hover:    #15803d;
 
   /* ── TEXT ── */
-  --text-primary:   #F1F5F9;
-  --text-secondary: #8B9EC7;
-  --text-muted:     #3D5080;
-  --text-accent:    #818CF8;
+  --text-primary:   #0f172a;
+  --text-secondary: #475569;
+  --text-muted:     #94a3b8;
+  --text-accent:    #1e40af;
 
   /* ── STATUS ── */
-  --status-success: #10B981;
-  --status-warning: #F59E0B;
-  --status-error:   #EF4444;
-  --status-info:    #3B82F6;
+  --status-success: #16a34a;
+  --status-error:   #dc2626;
+  --status-warning: #d97706;
+  --status-info:    #1e40af;
 
   /* ── GRADIENTS ── */
-  --gradient-hero:        linear-gradient(135deg, #060912 0%, #0A0F1E 50%, #080D1A 100%);
-  --gradient-card:        linear-gradient(145deg, #0D1117, #141C2B);
-  --gradient-violet-cta:  linear-gradient(135deg, #8B5CF6, #6D28D9);
-  --gradient-blue-accent: linear-gradient(135deg, #3B82F6, #06B6D4);
-  --gradient-mesh:        radial-gradient(ellipse at 20% 50%, rgba(59,130,246,0.08) 0%, transparent 50%),
-                          radial-gradient(ellipse at 80% 20%, rgba(139,92,246,0.07) 0%, transparent 50%),
-                          radial-gradient(ellipse at 50% 80%, rgba(6,182,212,0.06) 0%, transparent 50%);
-  --gradient-glow-blue:   radial-gradient(ellipse at top, rgba(59,130,246,0.12) 0%, transparent 70%);
+  --gradient-hero:  linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+  --gradient-navy:  linear-gradient(135deg, #1e40af, #1d4ed8);
 }
 
 /* ── TAILWIND V4 TOKENS ── */
@@ -62,9 +51,8 @@
   --color-bg-elevated:    var(--bg-elevated);
   --color-bg-overlay:     var(--bg-overlay);
   --color-bg-border:      var(--bg-border);
-  --color-accent-blue:    var(--accent-blue);
-  --color-accent-cyan:    var(--accent-cyan);
-  --color-cta-primary:    var(--cta-primary);
+  --color-bg-dark:        var(--bg-dark);
+  --color-accent-navy:    var(--accent-navy);
   --color-cta-green:      var(--cta-green);
   --color-text-primary:   var(--text-primary);
   --color-text-secondary: var(--text-secondary);
@@ -74,10 +62,6 @@
   --font-display: 'DM Sans', sans-serif;
   --font-body:    'Inter', sans-serif;
   --font-sans:    'Inter', sans-serif;
-
-  --shadow-violet-glow: 0 0 32px var(--cta-primary-glow);
-  --shadow-blue-glow:   0 0 24px var(--accent-blue-glow);
-  --shadow-cyan-glow:   0 0 20px var(--accent-cyan-dim);
 }
 
 /* ── RESET ── */
