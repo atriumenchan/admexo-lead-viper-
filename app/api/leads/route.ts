@@ -20,11 +20,11 @@ export async function POST(request: NextRequest) {
       .from('leads')
       .insert({
         first_name: parsed.data.first_name,
-        last_name: parsed.data.last_name,
+        last_name: parsed.data.last_name || '',
         email: parsed.data.email,
         mobile: parsed.data.mobile,
-        country_code: parsed.data.country_code,
-        profession: parsed.data.profession,
+        country_code: parsed.data.country_code || '+1',
+        profession: parsed.data.profession || 'Not specified',
         utm_source: parsed.data.utm_source || null,
         utm_medium: parsed.data.utm_medium || null,
         utm_campaign: parsed.data.utm_campaign || null,

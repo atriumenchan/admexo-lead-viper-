@@ -39,3 +39,11 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# test screenshots (playwright output)
+public/checkout-test/
+public/final-test/
+public/new-sections/
+public/desk-local/
+public/test-modal.png
+public/test-pricing.png

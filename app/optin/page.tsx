@@ -600,26 +600,233 @@ function MoreTestimonials({ onCTA }: { onCTA: () => void }) {
   )
 }
 
+// ── PRICING TIERS ─────────────────────────────────────────────────────────────
+type TierId = 'basic' | 'gold' | 'silver'
+const TIERS: { id: TierId; name: string; originalPrice: string; price: string; bonusTitle: string; features: string[]; bonuses: string[]; featured: boolean }[] = [
+  {
+    id: 'basic', name: 'AI Lead System Basic', originalPrice: '$197', price: '$3', featured: false,
+    bonusTitle: 'EXCLUSIVE VIP BONUSES:',
+    features: [
+      '21 Leads In 21 Days AI Lead System',
+      'Meta Ads Lead Generation Training',
+      'Done-For-You Funnel & Landing Page Templates',
+      'AI Follow-Up Scripts + Prompt Vault',
+      'Canva Ad Creative Vault',
+      'Lead Tracking Dashboard + Appointment Calendar',
+      '100% Risk-Free 30-Day Money Back',
+      'Instant Download Access',
+      'Lifetime Access — One-Time Purchase',
+    ],
+    bonuses: [
+      'VIP BONUS 1 — 10 Appointment Letter Scripts',
+      'VIP BONUS 2 — Ultimate Lead Gen Masterclass',
+      'VIP BONUS 3 — Client Closing Scripts Vault',
+    ],
+  },
+  {
+    id: 'gold', name: 'AI Lead System Gold', originalPrice: '$497', price: '$15', featured: true,
+    bonusTitle: '11 ADDITIONAL VIP BONUSES:',
+    features: [
+      '60+ Premium AI Lead Generation Agents',
+      'Advanced AI Lead Generation Training',
+      'Done-For-You Funnel & Landing Page Templates',
+      'AI Funnel Automation Masterclass',
+      'Unlimited Outreach Automation Bot',
+      '20-Day Step-By-Step Fast Track Program',
+      'Weekly Live Q&A Calls',
+      'Private Community Access',
+      'Commercial & Government License',
+      'Unlimited Client Use License',
+      'Step-By-Step Training (70+ Videos)',
+      'Early Access To New AI Updates',
+      '100% Risk-Free 30-Day Money Back',
+      'Instant Download Access',
+      'Lifetime Access',
+    ],
+    bonuses: [
+      'VIP BONUS 1 — 10 Appointment Letter Scripts',
+      'VIP BONUS 2 — Ultimate Lead Gen Empire',
+      'VIP BONUS 3 — Prompts For Client Success',
+      'VIP BONUS 4 — Meta Photos & Ad Creatives',
+      'VIP BONUS 5 — AI Meta Business System',
+      'VIP BONUS 6 — Mobile Agency Growth Bot',
+      'VIP BONUS 7 — Complete Lead Manager System',
+    ],
+  },
+  {
+    id: 'silver', name: 'AI Lead System Silver', originalPrice: '$297', price: '$9', featured: false,
+    bonusTitle: 'EXCLUSIVE VIP BONUSES:',
+    features: [
+      '30 Leads In 30 Days AI Lead System',
+      'Meta Ads Lead Generation Training',
+      'Done-For-You Local Magnet Templates',
+      'AI Follow-Up Scripts + Prompt Vault',
+      'Small Steps Lead Magnet Tutorials',
+      'Lead Tracking Dashboard',
+      '100% Risk-Free 30-Day Money Back',
+      'Instant Download Access',
+      'Lifetime Access',
+    ],
+    bonuses: [
+      'VIP BONUS 1 — 10 Appointment Letter Scripts',
+      'VIP BONUS 2 — Lead Gen Masterclass',
+      'VIP BONUS 3 — Appointment Setter Scripts',
+      'VIP BONUS 4 — Ad Creative Templates Pack',
+    ],
+  },
+]
+
+// ── FAQS ──────────────────────────────────────────────────────────────────────
+const FAQS = [
+  { q: 'Is this training recorded or can I access it anytime?', a: 'Yes! Once you purchase, you get lifetime access to all training materials. Watch on your own schedule, as many times as you like, from any device.' },
+  { q: 'I’m not technical at all. Can I still use it?', a: 'Absolutely! The system is designed to be 100% beginner-friendly. Just answer 3 simple questions about your business, copy your AI-generated plan, and go live. No coding or tech skills needed.' },
+  { q: 'Is there a money-back guarantee?', a: 'Yes! We offer a 30-day iron-clad money-back guarantee. If you’re not completely satisfied for any reason, simply email us within 30 days and we’ll refund you immediately — no questions asked.' },
+  { q: 'Can I get support during implementation?', a: 'Yes! Gold tier members get weekly live Q&A calls and private community support. All tiers include email support to help you succeed.' },
+  { q: 'What’s the strategy, or how do I use it?', a: 'Step 1: Answer 3 questions about your business. Step 2: Copy your AI-generated funnel, ads, and follow-up plan. Step 3: Launch and start getting qualified leads in 21 days. The AI does the heavy lifting — you just follow the system.' },
+]
+
+// ── FAQ ACCORDION ITEM ────────────────────────────────────────────────────────
+function FAQ({ q, a }: { q: string; a: string }) {
+  const [open, setOpen] = useState(false)
+  return (
+    <div style={{ borderBottom: `1px solid ${BORDER}`, padding: '16px 0' }}>
+      <button onClick={() => setOpen(v => !v)} style={{ width: '100%', display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: 'none', border: 'none', cursor: 'pointer', textAlign: 'left', padding: 0, gap: 12 }}>
+        <span style={{ fontWeight: 600, fontSize: 15, color: TEXT, lineHeight: 1.4 }}>{q}</span>
+        <span style={{ color: NAVY, fontWeight: 700, fontSize: 22, flexShrink: 0 }}>{open ? '−' : '+'}</span>
+      </button>
+      {open && <p style={{ margin: '12px 0 0', color: GRAY, fontSize: 14, lineHeight: 1.7 }}>{a}</p>}
+    </div>
+  )
+}
+
+// ── PRICING SECTION ───────────────────────────────────────────────────────────
+function PricingSection({ buyNow }: { buyNow: (tier: TierId) => void }) {
+  return (
+    <section id="pricing" style={{ background: LIGHT, padding: '60px 20px' }}>
+      <div style={{ maxWidth: 860, margin: '0 auto', textAlign: 'center' }}>
+        <h2 style={{ fontWeight: 900, fontSize: 'clamp(26px,5vw,38px)', color: TEXT, marginBottom: 8, fontFamily: 'DM Sans, sans-serif' }}>
+          Ready To Get Started?
+        </h2>
+        <p style={{ color: GRAY, fontSize: 15, marginBottom: 36 }}>Pick the plan that’s right for you right now...</p>
+        <div className="grid md:grid-cols-3 gap-6 items-start">
+          {TIERS.map(plan => (
+            <div key={plan.id} style={{ borderRadius: 14, border: plan.featured ? `3px solid ${GREEN}` : `1px solid ${BORDER}`, background: '#fff', position: 'relative', textAlign: 'left', boxShadow: plan.featured ? '0 8px 40px rgba(22,163,74,0.18)' : '0 2px 8px rgba(0,0,0,0.06)', transform: plan.featured ? 'scale(1.03)' : 'none' }}>
+              {plan.featured && (
+                <div style={{ background: NAVY, color: '#fff', textAlign: 'center', fontSize: 12, fontWeight: 800, padding: '10px', letterSpacing: 2, borderRadius: '11px 11px 0 0' }}>
+                  ★ MOST POPULAR ★
+                </div>
+              )}
+              <div style={{ padding: '24px 20px', background: plan.featured ? '#1e293b' : '#fff', borderRadius: plan.featured ? 0 : '11px 11px 0 0' }}>
+                <div style={{ fontWeight: 800, fontSize: 18, color: plan.featured ? '#fff' : TEXT, marginBottom: 4 }}>{plan.name}</div>
+                <div style={{ color: plan.featured ? '#94a3b8' : GRAY, fontSize: 14, textDecoration: 'line-through', marginBottom: 6 }}>{plan.originalPrice}</div>
+                <div style={{ marginBottom: 20 }}>
+                  <span style={{ color: plan.featured ? '#94a3b8' : GRAY, fontSize: 14, marginRight: 4 }}>Only</span>
+                  <span style={{ fontWeight: 900, fontSize: 40, color: plan.featured ? '#4ade80' : NAVY, fontFamily: 'DM Sans, sans-serif' }}>{plan.price}</span>
+                </div>
+                <ul style={{ listStyle: 'none', padding: 0, margin: '0 0 20px', display: 'flex', flexDirection: 'column', gap: 7 }}>
+                  {plan.features.map(f => (
+                    <li key={f} style={{ display: 'flex', alignItems: 'flex-start', gap: 8, fontSize: 13, color: plan.featured ? '#e2e8f0' : GRAY }}>
+                      <span style={{ color: GREEN, flexShrink: 0, marginTop: 1 }}>✓</span><span>{f}</span>
+                    </li>
+                  ))}
+                </ul>
+                <div style={{ background: plan.featured ? '#0f172a' : '#f1f5f9', borderRadius: 8, padding: '12px 14px', marginBottom: 20 }}>
+                  <div style={{ color: plan.featured ? '#fbbf24' : NAVY, fontWeight: 800, fontSize: 11, textTransform: 'uppercase', letterSpacing: 1, marginBottom: 8 }}>{plan.bonusTitle}</div>
+                  <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: 5 }}>
+                    {plan.bonuses.map(b => (
+                      <li key={b} style={{ fontSize: 12, color: plan.featured ? '#bfdbfe' : GRAY, display: 'flex', alignItems: 'flex-start', gap: 6 }}>
+                        <span style={{ color: plan.featured ? '#fbbf24' : GREEN, flexShrink: 0 }}>✓</span><span>{b}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+              <div style={{ padding: '0 20px 24px', background: plan.featured ? '#1e293b' : '#fff', borderRadius: '0 0 11px 11px' }}>
+                <button onClick={() => buyNow(plan.id)} style={{ width: '100%', background: GREEN, color: '#fff', fontWeight: 900, fontSize: 20, padding: '16px', borderRadius: 8, border: 'none', cursor: 'pointer', textAlign: 'center', letterSpacing: 1, marginBottom: 8 }}>
+                  BUY NOW
+                </button>
+                <p style={{ textAlign: 'center', color: plan.featured ? '#94a3b8' : GRAY, fontSize: 12, margin: 0 }}>Only {plan.price} — 100% Risk-Free 30-Day Guarantee</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+// ── GUARANTEE SECTION ─────────────────────────────────────────────────────────
+function GuaranteeSection({ onCTA, t }: { onCTA: () => void; t: Timer }) {
+  return (
+    <section style={{ background: '#fff', padding: '60px 20px' }}>
+      <div style={{ maxWidth: 680, margin: '0 auto', textAlign: 'center' }}>
+        <p style={{ color: GRAY, fontSize: 14, marginBottom: 6 }}>You’re In Safe Hands With Our</p>
+        <h2 style={{ fontWeight: 900, fontSize: 'clamp(22px,5vw,34px)', color: TEXT, fontFamily: 'DM Sans, sans-serif', marginBottom: 14 }}>100% Risk-FREE, Iron-Clad</h2>
+        <div style={{ background: GREEN, color: '#fff', fontWeight: 900, fontSize: 18, padding: '12px 28px', borderRadius: 8, display: 'inline-block', marginBottom: 32, letterSpacing: 1 }}>30 DAYS MONEY BACK GUARANTEE</div>
+        <div style={{ margin: '0 auto 32px', width: 160, height: 160, borderRadius: '50%', border: `5px solid ${GREEN}`, display: 'flex', alignItems: 'center', justifyContent: 'center', flexDirection: 'column', gap: 2, boxShadow: '0 4px 24px rgba(22,163,74,0.15)' }}>
+          <div style={{ fontSize: 36 }}>🛡️</div>
+          <div style={{ fontWeight: 900, fontSize: 18, color: GREEN, lineHeight: 1 }}>30 DAY</div>
+          <div style={{ fontWeight: 800, fontSize: 11, color: TEXT }}>MONEY BACK</div>
+          <div style={{ fontWeight: 800, fontSize: 11, color: TEXT }}>GUARANTEED</div>
+        </div>
+        <p style={{ color: GRAY, fontSize: 15, lineHeight: 1.8, marginBottom: 12 }}>Here’s the deal: if you buy the <strong>21 Leads in 21 Days AI Lead System</strong> and don’t believe it is worth every penny — we don’t want to keep your money.</p>
+        <p style={{ color: GRAY, fontSize: 15, lineHeight: 1.8, marginBottom: 12 }}>Our goal is to provide a top-notch product with absolutely no dissatisfied customers.</p>
+        <p style={{ color: GRAY, fontSize: 15, lineHeight: 1.8, marginBottom: 12 }}>If we don’t live up to your expectations in any way, simply request a refund within 30 days and we’ll give you a full refund — no questions asked.</p>
+        <p style={{ color: GRAY, fontSize: 15, lineHeight: 1.8, marginBottom: 28 }}>In fact, as a goodwill gesture, we’ll even send you bonus resources to supercharge your lead generation. So no matter what, you come out ahead.</p>
+        <div style={{ marginBottom: 16 }}><GreenCTA onClick={onCTA} /></div>
+        <div style={{ textAlign: 'center', marginTop: 16 }}>
+          <div style={{ fontSize: 12, fontWeight: 700, color: TEXT, textTransform: 'uppercase', letterSpacing: 1, marginBottom: 10 }}>OFFER EXPIRES IN:</div>
+          <TimerDisplay t={t} />
+        </div>
+      </div>
+    </section>
+  )
+}
+
+// ── FAQ SECTION ───────────────────────────────────────────────────────────────
+function FAQSection() {
+  return (
+    <section style={{ background: LIGHT, padding: '60px 20px' }}>
+      <div style={{ maxWidth: 720, margin: '0 auto' }}>
+        <h2 style={{ fontWeight: 900, fontSize: 'clamp(22px,5vw,32px)', color: TEXT, textAlign: 'center', marginBottom: 32, fontFamily: 'DM Sans, sans-serif' }}>
+          Frequently Asked Questions
+        </h2>
+        <div>
+          {FAQS.map((faq, i) => <FAQ key={i} q={faq.q} a={faq.a} />)}
+        </div>
+      </div>
+    </section>
+  )
+}
+
 // ── MAIN PAGE ─────────────────────────────────────────────────────────────────
 export default function OptinPage() {
   const [open, setOpen] = useState(false)
+  const [tier, setTier] = useState<TierId>('basic')
   const t = useTimer()
-  const go = () => setOpen(true)
+  const scrollToPricing = () => {
+    const el = document.getElementById('pricing')
+    if (el) el.scrollIntoView({ behavior: 'smooth' })
+  }
+  const buyNow = (selected: TierId) => { setTier(selected); setOpen(true) }
   return (
     <>
-      <TopBar onCTA={go} t={t} />
+      <TopBar onCTA={scrollToPricing} t={t} />
       <main className="pt-28 md:pt-14" style={{ background: '#fff', fontFamily: 'Inter, sans-serif' }}>
-        <Hero onCTA={go} />
-        <FeatureModules onCTA={go} t={t} />
-        <EarlyTestimonials onCTA={go} />
-        <ConversionPanel onCTA={go} />
+        <Hero onCTA={scrollToPricing} />
+        <FeatureModules onCTA={scrollToPricing} t={t} />
+        <EarlyTestimonials onCTA={scrollToPricing} />
+        <ConversionPanel onCTA={scrollToPricing} />
         <Stats />
         <WhatIsSection />
-        <CheckAllBoxes onCTA={go} t={t} />
-        <WhatYouGet onCTA={go} t={t} />
-        <ExclusiveBonuses onCTA={go} t={t} />
+        <CheckAllBoxes onCTA={scrollToPricing} t={t} />
+        <WhatYouGet onCTA={scrollToPricing} t={t} />
+        <ExclusiveBonuses onCTA={scrollToPricing} t={t} />
         <BeforeAfter />
-        <MoreTestimonials onCTA={go} />
+        <MoreTestimonials onCTA={scrollToPricing} />
+        <PricingSection buyNow={buyNow} />
+        <GuaranteeSection onCTA={scrollToPricing} t={t} />
+        <FAQSection />
         <footer style={{ background: DARK, padding: '32px 20px', textAlign: 'center' }}>
           <p style={{ color: '#94a3b8', fontSize: 13, marginBottom: 8 }}>Admexo Viper Lead Engine | Copyright ©2026 | All Rights Reserved</p>
           <p style={{ color: '#475569', fontSize: 11, maxWidth: 600, margin: '0 auto', lineHeight: 1.7 }}>
@@ -627,7 +834,7 @@ export default function OptinPage() {
           </p>
         </footer>
       </main>
-      <OptinModal isOpen={open} onClose={() => setOpen(false)} />
+      <OptinModal isOpen={open} onClose={() => setOpen(false)} tier={tier} />
     </>
   )
 }

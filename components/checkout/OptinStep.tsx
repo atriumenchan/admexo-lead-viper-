@@ -11,7 +11,6 @@ import 'react-phone-number-input/style.css'
 import { toast } from 'sonner'
 import { leadSchema, type LeadInput } from '@/lib/validations'
 import { Input } from '@/components/ui/Input'
-import { Button } from '@/components/ui/Button'
 
 interface OptinModalProps {
   isOpen: boolean
@@ -124,9 +123,10 @@ export function OptinModal({ isOpen, onClose, tier = 'basic' }: OptinModalProps)
                 {errors.mobile && <p className="text-xs" style={{ color: 'var(--status-error)' }}>{errors.mobile.message as string}</p>}
               </div>
 
-              <Button type="submit" variant="primary" size="lg" fullWidth loading={loading} className="mt-1 font-display text-base">
-                {loading ? 'Processing…' : 'Continue to Checkout →'}
-              </Button>
+              <button type="submit" disabled={loading}
+                style={{ width: '100%', background: '#16a34a', color: '#fff', fontWeight: 800, fontSize: 16, padding: '14px', borderRadius: 12, border: 'none', cursor: loading ? 'not-allowed' : 'pointer', opacity: loading ? 0.7 : 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8 }}>
+                {loading ? '⏳ Processing…' : 'Continue to Checkout →'}
+              </button>
 
               <p className="text-center text-xs" style={{ color: '#9ca3af' }}>
                 🔒 Your information is 100% secure and will never be shared.

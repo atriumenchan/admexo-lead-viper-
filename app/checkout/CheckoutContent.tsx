@@ -1,49 +1,74 @@
 'use client'
 
-import { useEffect, useState, useCallback } from 'react'
+import { useEffect, useState } from 'react'
 import { useSearchParams } from 'next/navigation'
-import { motion } from 'framer-motion'
-import { CheckCircle, Lock } from 'lucide-react'
 import { toast } from 'sonner'
-import { CountdownTimer } from '@/components/landing/CountdownTimer'
-import { Button } from '@/components/ui/Button'
+import Image from 'next/image'
 
 type Tier = 'basic' | 'silver' | 'gold'
 
-const tierData: Record<Tier, { name: string; price: number; label: string }> = {
-  basic:  { name: 'Admexo Viper Lead Engine', price: 3,  label: 'Basic' },
-  silver: { name: 'Admexo Viper Lead Engine', price: 9,  label: 'Silver' },
-  gold:   { name: 'Admexo Viper Lead Engine', price: 15, label: 'Gold' },
+const TIER_DATA: Record<Tier, { name: string; price: number; normalPrice: number; offerPrice: number }> = {
+  basic:  { name: 'AI Lead Gen System Basic',  price: 3,  normalPrice: 197, offerPrice: 47  },
+  silver: { name: 'AI Lead Gen System Silver', price: 9,  normalPrice: 297, offerPrice: 97  },
+  gold:   { name: 'AI Lead Gen System Gold',   price: 15, normalPrice: 497, offerPrice: 197 },
+}
+
+const PROFESSIONS = [
+  'Coach / Consultant', 'Local Business Owner', 'Freelancer / Agency Owner',
+  'E-commerce Seller', 'Real Estate Agent', 'Fitness / Health Coach',
+  'Financial Advisor', 'Marketing Professional', 'Other',
+]
+
+const ORANGE = '#f97316'
+const NAVY = '#1e40af'
+const GREEN = '#16a34a'
+const DARK = '#111827'
+const GRAY = '#6b7280'
+const BORDER = '#e5e7eb'
+
+function useTimer() {
+  const [secs, setSecs] = useState(29 * 60 + 54)
+  useEffect(() => {
+    const id = setInterval(() => setSecs(s => Math.max(0, s - 1)), 1000)
+    return () => clearInterval(id)
+  }, [])
+  const pad = (n: number) => String(n).padStart(2, '0')
+  return {
+    days: pad(0),
+    hrs:  pad(Math.floor((secs % 86400) / 3600)),
+    mins: pad(Math.floor((secs % 3600) / 60)),
+    secs: pad(secs % 60),
+  }
 }
 
 export default function CheckoutContent() {
   const params = useSearchParams()
   const rawTier = (params.get('tier') || 'basic').toLowerCase() as Tier
   const tier: Tier = ['basic', 'silver', 'gold'].includes(rawTier) ? rawTier : 'basic'
-  const leadId = params.get('lead_id') || ''
 
   const [bumpFunnelCopy, setBumpFunnelCopy] = useState(false)
-  const [bumpAiPrompts, setBumpAiPrompts] = useState(false)
+  const [bumpAiPrompts,  setBumpAiPrompts]  = useState(false)
+  const [profession, setProfession] = useState('')
+  const [leadData, setLeadData] = useState({ firstName: '', email: '', mobile: '' })
   const [loading, setLoading] = useState(false)
-
-  const [leadData, setLeadData] = useState({ firstName: '', lastName: '', email: '', mobile: '' })
+  const t = useTimer()
 
   useEffect(() => {
     setLeadData({
       firstName: sessionStorage.getItem('lead_first_name') || '',
-      lastName:  sessionStorage.getItem('lead_last_name')  || '',
       email:     sessionStorage.getItem('lead_email')      || '',
       mobile:    sessionStorage.getItem('lead_mobile')     || '',
     })
   }, [])
 
-  const basePrice = tierData[tier]?.price ?? 3
-  const total = basePrice + (bumpFunnelCopy ? 12 : 0) + (bumpAiPrompts ? 17 : 0)
+  const info      = TIER_DATA[tier]
+  const basePrice = info.price
+  const total     = basePrice + (bumpFunnelCopy ? 12 : 0) + (bumpAiPrompts ? 17 : 0)
 
-  const handleCheckout = useCallback(async () => {
-    const lead_id = leadId || sessionStorage.getItem('lead_id') || ''
+  const handlePay = async () => {
+    const lead_id = params.get('lead_id') || sessionStorage.getItem('lead_id') || ''
     if (!lead_id) {
-      toast.error('Missing lead info. Please go back and fill the form again.')
+      toast.error('Missing lead info — please go back and fill the form.')
       return
     }
     setLoading(true)
@@ -58,197 +83,251 @@ export default function CheckoutContent() {
       if (data.url) window.location.href = data.url
     } catch { toast.error('Network error. Please try again.') }
     finally { setLoading(false) }
-  }, [tier, leadId, bumpFunnelCopy, bumpAiPrompts])
+  }
+
+  const field: React.CSSProperties = {
+    width: '100%', padding: '10px 12px', border: `1px solid ${BORDER}`,
+    borderRadius: 8, fontSize: 14, color: DARK, background: '#f9fafb',
+    outline: 'none', boxSizing: 'border-box',
+  }
+
+  const TimerBox = () => (
+    <div style={{ display: 'flex', gap: 4, flexShrink: 0 }}>
+      {([['00','days'],[t.hrs,'hrs'],[t.mins,'min'],[t.secs,'sec']] as [string,string][]).map(([v, l]) => (
+        <div key={l} style={{ textAlign: 'center' }}>
+          <div style={{ background: '#fff', color: NAVY, fontWeight: 900, fontSize: 14, borderRadius: 4, padding: '2px 6px', minWidth: 30, fontFamily: 'monospace' }}>{v}</div>
+          <div style={{ fontSize: 9, color: '#bfdbfe', textTransform: 'uppercase', marginTop: 1 }}>{l}</div>
+        </div>
+      ))}
+    </div>
+  )
 
   return (
-    <div style={{ background: 'var(--bg-base)', minHeight: '100vh' }}>
-      <CountdownTimer />
-      <div className="pt-16">
-        {/* Header */}
-        <div className="text-center py-6 px-4" style={{ background: 'var(--bg-surface)', borderBottom: '1px solid var(--bg-border)' }}>
-          <h1 className="text-xl md:text-2xl font-bold font-display" style={{ color: 'var(--text-primary)' }}>
-            Admexo Viper Lead Engine: Complete DFY AI Agent
-          </h1>
-          <div className="flex items-center justify-center gap-3 mt-2 flex-wrap">
-            <span className="text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full"
-              style={{ background: 'rgba(139,92,246,0.12)', color: 'var(--cta-primary)', border: '1px solid rgba(139,92,246,0.3)' }}>
-              🔒 INSTANT ACCESS
-            </span>
-            <span className="text-xs" style={{ color: 'var(--text-muted)' }}>|</span>
-            <span className="text-xs font-semibold uppercase tracking-wider" style={{ color: 'var(--accent-cyan)' }}>
-              ♾️ LIFETIME UPDATES
-            </span>
+    <div style={{ background: '#fff', minHeight: '100vh', fontFamily: 'Inter, sans-serif' }}>
+
+      {/* ── TOP BAR ── */}
+      <div style={{ position: 'fixed', top: 0, left: 0, right: 0, zIndex: 999, background: NAVY, color: '#fff' }}>
+        <div className="md:hidden">
+          <div style={{ textAlign: 'center', padding: '4px 12px', fontSize: 12, fontWeight: 700, lineHeight: 1.4 }}>
+            ⚠️ ATTENTION! PRICE GOES UP WHEN TIMER HITS 0!<br />+ BONUSES WORTH $2.5K EXPIRES IN...
           </div>
-          <p className="text-xs mt-2" style={{ color: 'var(--text-muted)' }}>Get Started Today | Implementation Support Included</p>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '6px 12px', gap: 8 }}>
+            <TimerBox />
+            <button onClick={handlePay} style={{ background: GREEN, color: '#fff', fontWeight: 700, fontSize: 11, padding: '7px 12px', borderRadius: 6, border: 'none', cursor: 'pointer', lineHeight: 1.3, flexShrink: 0 }}>
+              Get AI Lead System For ${basePrice}<br /><span style={{ fontWeight: 400, fontSize: 10 }}>30 Days Money Back Guarantee</span>
+            </button>
+          </div>
         </div>
+        <div className="hidden md:flex" style={{ alignItems: 'center', justifyContent: 'space-between', padding: '8px 24px', gap: 16 }}>
+          <div style={{ fontSize: 13, fontWeight: 700, flex: 1 }}>
+            ⚠️ ATTENTION! PRICE GOES UP WHEN TIMER HITS 0! + BONUSES WORTH $2.5K EXPIRES IN...
+          </div>
+          <TimerBox />
+          <button onClick={handlePay} style={{ background: GREEN, color: '#fff', fontWeight: 700, fontSize: 11, padding: '7px 12px', borderRadius: 6, border: 'none', cursor: 'pointer', lineHeight: 1.3, flexShrink: 0 }}>
+            Get AI Lead System For ${basePrice}<br /><span style={{ fontWeight: 400, fontSize: 10 }}>30 Days Money Back Guarantee</span>
+          </button>
+        </div>
+      </div>
 
-        <div className="max-w-5xl mx-auto px-4 py-8 grid grid-cols-1 lg:grid-cols-2 gap-8">
-          {/* Left — Order Form */}
-          <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.5 }}>
-            <div className="rounded-2xl p-6" style={{ background: 'var(--bg-surface)', border: '2px solid var(--cta-primary)', boxShadow: '0 0 30px var(--cta-primary-glow)' }}>
+      {/* ── MAIN ── */}
+      <main className="pt-28 md:pt-14" style={{ fontFamily: 'Inter, sans-serif' }}>
+        <div style={{ maxWidth: 940, margin: '0 auto', padding: '32px 16px' }}>
+          <div className="grid md:grid-cols-2 gap-8 items-start">
 
-              {leadData.email && (
-                <div className="rounded-xl p-3 mb-5 text-xs" style={{ background: 'rgba(59,130,246,0.08)', border: '1px solid rgba(59,130,246,0.2)', color: 'var(--text-secondary)' }}>
-                  ✓ Details pre-filled for <strong style={{ color: 'var(--text-primary)' }}>{leadData.firstName} {leadData.lastName}</strong> ({leadData.email})
-                </div>
-              )}
+            {/* ════ LEFT — FORM + ORDER ════ */}
+            <div>
+              <h2 style={{ color: ORANGE, fontWeight: 700, fontSize: 17, marginBottom: 18 }}>
+                Enter your details below and you&apos;re in...
+              </h2>
 
-              {/* Order Bumps */}
-              <div className="mb-5 flex flex-col gap-3">
-                <label className="flex items-start gap-3 p-4 rounded-xl cursor-pointer transition-all duration-200"
-                  style={{ background: bumpFunnelCopy ? 'rgba(139,92,246,0.1)' : 'var(--bg-elevated)', border: bumpFunnelCopy ? '2px solid var(--cta-primary)' : '2px solid var(--bg-border)' }}>
-                  <input type="checkbox" className="mt-0.5 cursor-pointer" checked={bumpFunnelCopy} onChange={e => setBumpFunnelCopy(e.target.checked)} />
-                  <div>
-                    <p className="text-sm font-bold" style={{ color: 'var(--cta-primary)' }}>✅ Yes! I Want The AI Funnel Copy Creation Agent!</p>
-                    <p className="text-xs mt-1 leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-                      Build Your Entire Funnel In Minutes: Skip weeks of staring at blank screens with the AI agent that instantly generates your full funnel copy.
-                      Landing pages, micro-offers, order bumps, and high-ticket selling videos based on your niche and offer.
-                    </p>
-                    <p className="text-xs mt-2">
-                      <span style={{ color: 'var(--text-muted)' }}>Special One Time Offer, </span>
-                      <span className="font-bold" style={{ color: 'var(--cta-primary)' }}>Only $12!</span>
-                    </p>
-                  </div>
-                </label>
-
-                <label className="flex items-start gap-3 p-4 rounded-xl cursor-pointer transition-all duration-200"
-                  style={{ background: bumpAiPrompts ? 'rgba(139,92,246,0.1)' : 'var(--bg-elevated)', border: bumpAiPrompts ? '2px solid var(--cta-primary)' : '2px solid var(--bg-border)' }}>
-                  <input type="checkbox" className="mt-0.5 cursor-pointer" checked={bumpAiPrompts} onChange={e => setBumpAiPrompts(e.target.checked)} />
-                  <div>
-                    <p className="text-sm font-bold" style={{ color: 'var(--cta-primary)' }}>YES! I Want The AI Prompts That Build My Offer For Me</p>
-                    <p className="text-xs mt-1 leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-                      In 24 Hours: Skip months of overthinking and let AI do the heavy lifting for you…
-                    </p>
-                    <ul className="mt-2 flex flex-col gap-1">
-                      {['Extract a profitable $5K–$15K offer from your expertise','Turn it into a ready-to-sell Ugly Google Doc','Create your Ideal Client Profile (so your messaging hits)','Generate high-converting hooks, headlines & angles'].map((item,i) => (
-                        <li key={i} className="text-xs flex items-start gap-1.5" style={{ color: 'var(--text-secondary)' }}><span style={{ color: 'var(--status-success)' }}>✓</span> {item}</li>
-                      ))}
-                    </ul>
-                    <p className="text-xs mt-2">
-                      <span className="line-through" style={{ color: 'var(--text-muted)' }}>Normally $117, </span>
-                      <span className="font-bold" style={{ color: 'var(--cta-primary)' }}>today only $17</span>
-                    </p>
-                  </div>
-                </label>
+              {/* Pre-filled fields */}
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 10, marginBottom: 20 }}>
+                <input style={field} value={leadData.firstName} readOnly placeholder="Your Name" />
+                <input style={field} value={leadData.email} readOnly type="email" placeholder="Your Email" />
+                <input style={field} value={leadData.mobile} readOnly placeholder="Phone Number" />
+                <select
+                  style={{ ...field, color: profession ? DARK : GRAY, cursor: 'pointer' }}
+                  value={profession}
+                  onChange={e => setProfession(e.target.value)}
+                >
+                  <option value="">Select Your Profession</option>
+                  {PROFESSIONS.map(p => <option key={p} value={p}>{p}</option>)}
+                </select>
               </div>
 
-              {/* Order Summary */}
-              <div className="mb-5">
-                <h3 className="text-xs font-bold uppercase tracking-wider mb-3" style={{ color: 'var(--text-secondary)' }}>Order Summary</h3>
-                <div className="rounded-xl overflow-hidden" style={{ border: '1px solid var(--bg-border)' }}>
-                  {[
-                    { label: `Admexo Viper Lead Engine (${tierData[tier]?.label})`, price: basePrice },
-                    ...(bumpFunnelCopy ? [{ label: 'AI Funnel Copy Agent', price: 12 }] : []),
-                    ...(bumpAiPrompts  ? [{ label: 'AI Offer Prompts',      price: 17 }] : []),
-                  ].map((row, i, arr) => (
-                    <div key={row.label} className="flex items-center justify-between px-4 py-3 text-sm"
-                      style={{ borderBottom: i < arr.length - 1 ? '1px solid var(--bg-border)' : 'none', color: 'var(--text-secondary)', background: 'var(--bg-elevated)' }}>
-                      <span>{row.label}</span>
-                      <span style={{ color: 'var(--text-primary)' }}>${row.price}.00</span>
-                    </div>
-                  ))}
-                  <div className="flex items-center justify-between px-4 py-3 font-bold text-sm"
-                    style={{ background: 'var(--bg-elevated)', borderTop: '1px solid var(--bg-border)' }}>
-                    <span style={{ color: 'var(--text-primary)' }}>Order Total</span>
-                    <span style={{ color: 'var(--cta-primary)' }}>${total}.00</span>
+              {/* ── BUMP 1 ── */}
+              <label style={{ display: 'flex', alignItems: 'flex-start', gap: 12, padding: 16, borderRadius: 10, border: `2px solid ${bumpFunnelCopy ? ORANGE : BORDER}`, background: bumpFunnelCopy ? '#fff7ed' : '#fff', cursor: 'pointer', marginBottom: 12, transition: 'border-color 0.15s' }}>
+                <input type="checkbox" style={{ marginTop: 3, width: 16, height: 16, accentColor: ORANGE, flexShrink: 0 }} checked={bumpFunnelCopy} onChange={e => setBumpFunnelCopy(e.target.checked)} />
+                <div>
+                  <p style={{ fontWeight: 700, fontSize: 13, color: ORANGE, marginBottom: 6 }}>✅ Yes! I Want The AI Funnel Copy Creation Agent!</p>
+                  <p style={{ fontSize: 12, color: DARK, lineHeight: 1.6, marginBottom: 6 }}>
+                    Build Your Entire Funnel In Minutes: Skip weeks of staring at blank screens with the AI Agent that instantly generates your full funnel copy. Landing pages, micro-offers, order bumps, and high-ticket selling videos based on your niche and offer.
+                  </p>
+                  <p style={{ fontSize: 12, color: ORANGE, fontWeight: 700 }}>Special One Time Offer, Only $12!</p>
+                </div>
+              </label>
+
+              {/* ── BUMP 2 ── */}
+              <label style={{ display: 'flex', alignItems: 'flex-start', gap: 12, padding: 16, borderRadius: 10, border: `2px solid ${bumpAiPrompts ? ORANGE : BORDER}`, background: bumpAiPrompts ? '#fff7ed' : '#fff', cursor: 'pointer', marginBottom: 24, transition: 'border-color 0.15s' }}>
+                <input type="checkbox" style={{ marginTop: 3, width: 16, height: 16, accentColor: ORANGE, flexShrink: 0 }} checked={bumpAiPrompts} onChange={e => setBumpAiPrompts(e.target.checked)} />
+                <div>
+                  <p style={{ fontWeight: 700, fontSize: 13, color: ORANGE, marginBottom: 4 }}>YES! I Want The AI Prompts That Build My Offer For Me</p>
+                  <p style={{ fontSize: 12, color: ORANGE, fontWeight: 700, marginBottom: 4 }}>Launch In 24 Hours:</p>
+                  <p style={{ fontSize: 12, color: DARK, lineHeight: 1.6, marginBottom: 6 }}>Skip hours of overthinking and let AI do the heavy lifting for you...</p>
+                  <ul style={{ listStyle: 'none', padding: 0, margin: '0 0 6px', display: 'flex', flexDirection: 'column', gap: 3 }}>
+                    {['Extract a profitable $1K–$18K offer from your expertise','Turn it into a ready-to-sell Ugly Google Doc','Create your Ideal Client Profile (so your messaging hits)','Generate high-converting hooks, headlines & angles'].map(it => (
+                      <li key={it} style={{ fontSize: 12, color: NAVY }}>✓ {it}</li>
+                    ))}
+                  </ul>
+                  <p style={{ fontSize: 12, color: DARK, marginBottom: 4 }}>What normally takes days... now takes minutes.</p>
+                  <p style={{ fontSize: 12 }}>
+                    <span style={{ color: GRAY }}>Normally $117, today only </span>
+                    <strong style={{ color: ORANGE }}>$17</strong>
+                  </p>
+                </div>
+              </label>
+
+              {/* ── ITEM LINE ── */}
+              <div style={{ display: 'flex', justifyContent: 'space-between', borderTop: `1px solid ${BORDER}`, paddingTop: 10, marginBottom: 6 }}>
+                <span style={{ fontSize: 13, color: NAVY, fontWeight: 700 }}>Item</span>
+                <span style={{ fontSize: 13, color: NAVY, fontWeight: 700 }}>Price</span>
+              </div>
+              <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 20 }}>
+                <span style={{ fontSize: 13, color: DARK }}>{info.name} (One Time Fee)</span>
+                <span style={{ fontSize: 13, color: DARK }}>${basePrice}.00</span>
+              </div>
+
+              {/* ── ORDER SUMMARY ── */}
+              <p style={{ color: NAVY, fontWeight: 700, fontSize: 15, marginBottom: 10 }}>Order Summary</p>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 6, marginBottom: 20 }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 13, color: DARK }}>
+                  <span>{info.name}</span><span>${basePrice}.00</span>
+                </div>
+                {bumpFunnelCopy && (
+                  <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 13, color: DARK }}>
+                    <span>AI Funnel Copy</span><span>$12.00</span>
                   </div>
+                )}
+                {bumpAiPrompts && (
+                  <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 13, color: DARK }}>
+                    <span>AI Offer Prompts</span><span>$17.00</span>
+                  </div>
+                )}
+                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 15, fontWeight: 800, color: DARK, borderTop: `1px solid ${BORDER}`, paddingTop: 10, marginTop: 4 }}>
+                  <span>Order Total</span><span>${total}.00</span>
                 </div>
               </div>
 
-              {/* Pay Button */}
-              <div className="flex flex-col gap-3">
-                <button onClick={handleCheckout} disabled={loading}
-                  className="btn-primary w-full py-4 rounded-xl font-bold text-sm flex items-center justify-center gap-2 disabled:opacity-60">
-                  {loading ? '⏳ Processing…' : '🔒 Complete Secure Purchase →'}
-                </button>
-                <p className="text-center text-xs" style={{ color: 'var(--text-muted)' }}>Secured by Stripe · 256-bit SSL</p>
+              {/* ── PAY VIA ── */}
+              <p style={{ color: NAVY, fontWeight: 700, fontSize: 15, marginBottom: 12 }}>Pay via</p>
+              <button onClick={handlePay} disabled={loading} style={{ width: '100%', background: '#635bff', color: '#fff', fontWeight: 900, fontSize: 16, padding: '15px', borderRadius: 8, border: 'none', cursor: loading ? 'not-allowed' : 'pointer', opacity: loading ? 0.75 : 1, marginBottom: 10, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10 }}>
+                {loading ? '⏳ Processing…' : (
+                  <>
+                    <svg width="44" height="18" viewBox="0 0 44 18" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden>
+                      <path d="M2.674 7.108c0-.406.338-.563.896-.571 .757-.012 1.512.184 2.186.572V5.008A5.993 5.993 0 003.57 4.75C1.788 4.75.61 5.667.61 7.2c0 2.376 3.27 2 3.27 3.024 0 .48-.418.638-.996.638a5.4 5.4 0 01-2.386-.63v2.124a6.07 6.07 0 002.37.485c1.83 0 3.086-.904 3.086-2.46-.008-2.563-3.28-2.11-3.28-3.273zM9.896 3.26L7.68 3.726l-.007 8.2 2.21-.005V3.26H9.896zm2.65 2.49H10.33l-.003 6.176h2.213l.006-6.175zm-1.116-3.58a1.284 1.284 0 100 2.568 1.284 1.284 0 000-2.568zm7.618 3.58l-.132.83c-.42-.607-1.058-.962-1.85-.962-1.636 0-3.08 1.57-3.08 3.757 0 1.619.878 2.817 2.367 2.817.81 0 1.565-.399 2.06-1.046l-.094.914h2.075l1.25-6.31h-2.596zm-.548 4.36c-.438 0-.816-.357-.816-.904 0-.724.48-1.31 1.147-1.31.43 0 .81.35.81.897 0 .724-.47 1.317-1.14 1.317zm9.18-4.36l-.25 1.33c-.406-.858-1.165-1.46-2.15-1.46-1.924 0-3.558 1.828-3.558 4.196 0 1.824 1.056 3.088 2.764 3.088 .896 0 1.766-.465 2.35-1.22l-.15 1.088c-.24 1.225-.936 1.74-1.967 1.74-.84 0-1.646-.282-2.274-.742l-.63 1.806c.79.5 1.77.77 2.79.77 2.502 0 4.065-1.336 4.54-3.752l1.153-5.844h-2.618zm-1.077 4.36c-.44 0-.817-.356-.817-.903 0-.724.48-1.31 1.148-1.31.43 0 .81.35.81.897 0 .724-.47 1.317-1.14 1.317zm7.638-7.94H31.03l-2.012 10.756h2.244l.694-3.717.9.892 1.698-3.66h2.427l-2.96 4.24 1.623 2.245h-2.634l-1.11-1.867-.367 1.867H29.29l2.95-10.756z" fill="white"/>
+                    </svg>
+                    <span>Pay with Stripe</span>
+                  </>
+                )}
+              </button>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, marginBottom: 4 }}>
+                {['💳','🍎','G'].map((icon, i) => (
+                  <span key={i} style={{ fontSize: 11, color: GRAY, background: '#f3f4f6', padding: '3px 7px', borderRadius: 4, border: `1px solid ${BORDER}` }}>{icon === 'G' ? <span style={{ fontWeight: 700 }}>G Pay</span> : icon === '🍎' ? 'Apple Pay' : 'Card'}</span>
+                ))}
               </div>
+              <p style={{ textAlign: 'center', fontSize: 11, color: GRAY, marginTop: 6 }}>🔒 Secured by Stripe · 256-bit SSL</p>
 
-              <div className="mt-5 flex flex-col items-center gap-3">
-                <div className="flex items-center gap-2 text-xs" style={{ color: 'var(--text-secondary)' }}>
-                  <div className="w-10 h-10 rounded-full flex items-center justify-center text-base"
-                    style={{ background: 'rgba(22,163,74,0.12)', border: '1px solid rgba(22,163,74,0.3)' }}>🛡️</div>
-                  <span className="font-semibold">30 Days Money Back Guarantee</span>
-                </div>
-                <div className="flex items-center gap-2 text-xs" style={{ color: 'var(--text-muted)' }}>
-                  <Lock size={14} /> SECURE PAYMENT & CHECKOUT
-                </div>
+              {/* ── GUARANTEE ── */}
+              <div style={{ textAlign: 'center', padding: '20px 0 0' }}>
+                <div style={{ margin: '0 auto 8px', width: 64, height: 64, borderRadius: '50%', border: `3px solid ${GREEN}`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 30 }}>🛡️</div>
+                <p style={{ fontSize: 13, fontWeight: 700, color: DARK }}>30 Days Money Back Guarantee</p>
+                <p style={{ fontSize: 11, color: GRAY, marginTop: 4 }}>🔒 SECURE PAYMENT &amp; CHECKOUT 🔒</p>
               </div>
             </div>
-          </motion.div>
 
-          {/* Right — Benefits */}
-          <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.5, delay: 0.2 }} className="flex flex-col gap-5">
-            <div className="rounded-2xl p-6" style={{ background: 'var(--bg-surface)', border: '1px solid var(--bg-border)' }}>
-              <h2 className="text-lg font-bold font-display mb-4" style={{ color: 'var(--cta-primary)' }}>
-                You can&apos;t afford to miss these…
-              </h2>
-              <ul className="flex flex-col gap-2.5 mb-6">
-                {['4 Training Modules + Quick Setup Videos', 'The Complete "21 Leads In 21 Days" Blueprint', 'Done-For-You Funnel & Landing Page Templates', 'AI Follow-Up Scripts + Prompt Vault', 'Ad Copy + Lead Generation Framework', 'Lead Tracking Dashboard + Appointment Calendar', 'Lifetime Access — One-Time Purchase'].map(f => (
-                  <li key={f} className="flex items-start gap-2.5 text-sm" style={{ color: 'var(--text-secondary)' }}>
-                    <CheckCircle className="w-4 h-4 flex-shrink-0 mt-0.5" style={{ color: 'var(--status-success)' }} /> {f}
+            {/* ════ RIGHT — BENEFITS ════ */}
+            <div>
+              {/* Product Image */}
+              <div style={{ borderRadius: 12, overflow: 'hidden', marginBottom: 20, background: '#111' }}>
+                <Image src="/product-bundle.png" alt="AI Lead System" width={500} height={280} style={{ width: '100%', height: 'auto', display: 'block' }} />
+              </div>
+
+              <p style={{ color: ORANGE, fontWeight: 700, fontSize: 15, marginBottom: 12 }}>You can&apos;t afford to miss these...</p>
+
+              {/* Core features */}
+              <ul style={{ listStyle: 'none', padding: 0, margin: '0 0 16px', display: 'flex', flexDirection: 'column', gap: 6 }}>
+                {['4 Training Modules + Quick Setup Videos','The Complete "30 Leads In 30 Days" Blueprint','Done-For-You Funnel & Landing Page Templates','AI Follow-Up Scripts + Prompt Vault','Ad Copy + Lead Generation Framework','Lead Tracking Dashboard + Appointment Calendar','Lifetime Access — One-Time Purchase'].map(f => (
+                  <li key={f} style={{ display: 'flex', alignItems: 'flex-start', gap: 8, fontSize: 13, color: DARK }}>
+                    <span style={{ color: GREEN, flexShrink: 0 }}>✓</span>{f}
                   </li>
                 ))}
               </ul>
 
-              <div className="mb-5">
-                <p className="text-xs font-bold uppercase tracking-wider mb-3" style={{ color: 'var(--cta-primary)' }}>🎁 FAST ACTION BONUSES:</p>
-                {[{num:'#1',text:'100+ High-Converting Lead Scripts',val:'$97'},{num:'#2',text:'AI Prompt Vault + Follow-Up Templates',val:'$197'},{num:'#3',text:'Funnel Swipe Files + Ad Copy Angles',val:'$297'}].map(b => (
-                  <div key={b.num} className="flex items-center justify-between text-xs py-1.5" style={{ color: 'var(--text-secondary)', borderBottom: '1px solid var(--bg-border)' }}>
-                    <span>BONUS {b.num}: {b.text}</span>
-                    <span className="line-through" style={{ color: 'var(--text-muted)' }}>{b.val}</span>
-                  </div>
-                ))}
-              </div>
+              {/* Fast Action Bonuses */}
+              <p style={{ color: ORANGE, fontWeight: 800, fontSize: 12, marginBottom: 8, textTransform: 'uppercase', letterSpacing: 0.5 }}>🔥 FAST ACTION BONUSES:</p>
+              {[{n:'#1',t:'100+ High-Converting Lead Scripts',v:'$97'},{n:'#2',t:'AI Prompt Vault + Follow-Up Templates',v:'$197'},{n:'#3',t:'Funnel Swipe Files + Ad Copy Angles',v:'$297'}].map(b => (
+                <div key={b.n} style={{ display: 'flex', justifyContent: 'space-between', fontSize: 12, color: DARK, padding: '5px 0', borderBottom: `1px solid ${BORDER}` }}>
+                  <span>BONUS {b.n}: {b.t}</span>
+                  <span style={{ textDecoration: 'line-through', color: GRAY, flexShrink: 0, marginLeft: 8 }}>{b.v}</span>
+                </div>
+              ))}
 
-              <div className="mb-5">
-                <p className="text-xs font-bold uppercase tracking-wider mb-3" style={{ color: 'var(--text-secondary)' }}>💎 MEGA BONUSES INCLUDED:</p>
-                {[{num:'1',text:'21 Leads In 21 Days Masterclass',val:'$297'},{num:'2',text:'Meta Ads Targeting Mastery Workshop',val:'$199'},{num:'3',text:'n8n Lead Gen Automation Masterclass',val:'$699'},{num:'4',text:'Canva Ad Creative Vault',val:'$499'},{num:'5',text:'100–150 Appointments on Automation Each Month',val:'Priceless'}].map(b => (
-                  <div key={b.num} className="flex items-center gap-3 text-xs py-1.5" style={{ color: 'var(--text-secondary)', borderBottom: '1px solid var(--bg-border)' }}>
-                    <span className="w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold flex-shrink-0" style={{ background: 'var(--cta-primary)', color: 'white' }}>{b.num}</span>
-                    <span className="flex-1">{b.text}</span>
-                    <span className="line-through" style={{ color: 'var(--text-muted)' }}>{b.val}</span>
+              {/* Mega Bonuses */}
+              <p style={{ color: DARK, fontWeight: 800, fontSize: 12, margin: '16px 0 8px', textTransform: 'uppercase', letterSpacing: 0.5 }}>💎 MEGA BONUSES INCLUDED:</p>
+              {[
+                {n:1,t:'30 Leads In 30 Days Masterclass',s:'Build Your AI Funnel & AI System in One Session',v:'$297'},
+                {n:2,t:'Meta Ads Targeting Mastery Workshop',s:'Find Winning Audiences In Minutes',v:'$199'},
+                {n:3,t:'n8n Lead Gen Automation Masterclass',s:'Build AI-powered automation workflows (zero code)',v:'$699'},
+                {n:4,t:'Canva Ad Creative Vault',s:'Plug-and-Play ad templates you can customize in minutes',v:'$499'},
+                {n:5,t:'100–150 Appointments on Automation Each Month',s:'',v:'Priceless'},
+              ].map(b => (
+                <div key={b.n} style={{ display: 'flex', alignItems: 'flex-start', gap: 10, fontSize: 12, color: DARK, padding: '7px 0', borderBottom: `1px solid ${BORDER}` }}>
+                  <span style={{ width: 22, height: 22, borderRadius: '50%', background: NAVY, color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700, flexShrink: 0, fontSize: 11 }}>{b.n}</span>
+                  <div style={{ flex: 1 }}>
+                    <p style={{ fontWeight: 600, marginBottom: 2 }}>{b.t}</p>
+                    {b.s && <p style={{ color: GRAY, fontSize: 11 }}>{b.s}</p>}
                   </div>
-                ))}
-              </div>
+                  <span style={{ color: ORANGE, fontWeight: 700, flexShrink: 0, marginLeft: 8 }}>{b.v}</span>
+                </div>
+              ))}
 
-              <div className="text-center py-4 rounded-xl mb-5" style={{ background: 'rgba(139,92,246,0.08)', border: '1px dashed rgba(139,92,246,0.4)' }}>
-                <p className="text-sm font-bold" style={{ color: 'var(--text-secondary)' }}>
-                  🔥 Total Worth = <span className="text-2xl font-bold font-display" style={{ color: 'var(--cta-primary)' }}>$2,500</span>
+              {/* Total Worth */}
+              <div style={{ textAlign: 'center', padding: '14px 0', borderTop: `2px dashed ${ORANGE}`, borderBottom: `2px dashed ${ORANGE}`, margin: '16px 0' }}>
+                <p style={{ fontSize: 14, fontWeight: 700, color: DARK }}>
+                  🔥 Total Worth = <span style={{ color: ORANGE, fontSize: 22, fontWeight: 900 }}>$2,500</span>
                 </p>
               </div>
 
-              <div className="text-center">
-                <p className="text-sm line-through" style={{ color: 'var(--text-muted)' }}>Normally: $450</p>
-                <p className="text-xl font-bold line-through" style={{ color: 'var(--status-error)' }}>
-                  Offer Price: <span className="text-2xl">${tier === 'basic' ? 97 : tier === 'silver' ? 197 : 450}</span>
+              {/* Dynamic pricing per tier */}
+              <div style={{ textAlign: 'center' }}>
+                <p style={{ textDecoration: 'line-through', color: GRAY, fontSize: 14 }}>Normally: ${info.normalPrice}</p>
+                <p style={{ color: ORANGE, fontWeight: 700, fontSize: 20, marginTop: 6, textDecoration: 'line-through' }}>
+                  Offer Price: ${info.offerPrice}
                 </p>
-                <p className="text-3xl font-bold font-display mt-1" style={{ color: 'var(--status-success)' }}>
-                  Today&apos;s Price: <span style={{ color: 'var(--cta-primary)' }}>${basePrice}</span>
+                <p style={{ color: GREEN, fontWeight: 900, fontSize: 30, marginTop: 6, fontFamily: 'DM Sans, sans-serif' }}>
+                  Today&apos;s Price: ${info.price}
                 </p>
               </div>
             </div>
-          </motion.div>
-        </div>
 
-        {/* Final Call */}
-        <div className="py-6 px-4" style={{ background: 'var(--cta-green)' }}>
-          <div className="max-w-4xl mx-auto text-center">
-            <Button variant="green" size="xl" onClick={handleCheckout} loading={loading}
-              className="font-display text-xl px-12 py-5"
-              style={{ background: 'rgba(255,255,255,0.15)', border: '2px solid rgba(255,255,255,0.4)', boxShadow: 'none' }}>
-              Final Call →
-            </Button>
           </div>
         </div>
 
-        <footer className="py-8 px-4 text-center" style={{ background: 'var(--bg-surface)', borderTop: '1px solid var(--bg-border)' }}>
-          <p className="text-sm font-semibold mb-2" style={{ color: 'var(--text-secondary)' }}>Admexo Viper Lead Engine | Copyright ©2026 | All Rights Reserved</p>
-          <p className="text-xs leading-relaxed max-w-3xl mx-auto" style={{ color: 'var(--text-muted)' }}>
-            This site is not a part of the Facebook website or Facebook Inc. FACEBOOK is a trademark of FACEBOOK, Inc. Results vary.
+        {/* ── FINAL CALL ── */}
+        <div style={{ background: GREEN, padding: '20px', textAlign: 'center' }}>
+          <button onClick={handlePay} disabled={loading} style={{ background: 'rgba(255,255,255,0.15)', border: '2px solid rgba(255,255,255,0.5)', color: '#fff', fontWeight: 900, fontSize: 22, padding: '14px 60px', borderRadius: 10, cursor: loading ? 'not-allowed' : 'pointer', opacity: loading ? 0.7 : 1, fontFamily: 'DM Sans, sans-serif' }}>
+            Final Call →
+          </button>
+        </div>
+
+        {/* ── FOOTER ── */}
+        <footer style={{ padding: '24px', textAlign: 'center', background: '#111' }}>
+          <p style={{ color: '#94a3b8', fontSize: 12, marginBottom: 6 }}>Admexo Viper Lead Engine | Copyright ©2026 | All Rights Reserved</p>
+          <p style={{ color: '#475569', fontSize: 11, maxWidth: 600, margin: '0 auto', lineHeight: 1.7 }}>
+            This site is not a part of the Facebook website or Facebook Inc. FACEBOOK is a trademark of FACEBOOK, Inc. Results vary. We do not guarantee you will receive any specific results.
           </p>
         </footer>
-      </div>
+      </main>
     </div>
   )
 }

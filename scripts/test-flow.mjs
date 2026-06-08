@@ -1,0 +1,16 @@
+import { chromium } from 'playwright'
+const b = await chromium.launch()
+const p = await b.newPage()
+await p.setViewportSize({ width: 390, height: 844 })
+await p.goto('http://localhost:3000/optin', { waitUntil: 'networkidle', timeout: 30000 })
+await p.waitForTimeout(2000)
+await p.evaluate(() => document.getElementById('pricing')?.scrollIntoView())
+await p.waitForTimeout(800)
+await p.screenshot({ path: 'public/test-pricing.png' })
+// Click the first BUY NOW button
+const btns = await p.getByRole('button', { name: 'BUY NOW' }).all()
+if (btns.length) await btns[0].click()
+await p.waitForTimeout(1000)
+await p.screenshot({ path: 'public/test-modal.png' })
+await b.close()
+console.log('done')
